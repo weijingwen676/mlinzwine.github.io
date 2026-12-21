@@ -91,6 +91,8 @@ node tools/serve.mjs 8766 --open
 需要 Node.js 18+。这个零依赖小服务器支持 **HTTP Range**，所以大 WAV / MP4 的进度拖动、从中间播放才不会失效。
 
 > 直接双击 `index.html` 也能看到大部分内容，但 Chrome 会因 `file://` 的 CORS 政策拒绝加载自托管字体，部分浏览器的大文件拖动也可能不工作。正式预览与交付请用 `tools/serve.mjs` 或线上部署。
+>
+> **`127.0.0.1` 只指向本机**：手机上访问 `http://127.0.0.1:8766/` 永远打不开，这是正常的；手机测试请使用下面的 GitHub Pages 地址。
 
 ### 线上部署
 
@@ -100,46 +102,23 @@ node tools/serve.mjs 8766 --open
 
 ## 发布到 GitHub Pages
 
-1. 你的 GitHub 用户名已确认是 **weijingwen676**。在 GitHub 新建一个空仓库，例如 `weijingwen676.github.io`（免费短地址）或 `wang-junwei-portfolio`（以后接 `mlinzwine.com`）；不要勾选 README / .gitignore / License。免费账户的 GitHub Pages 需要公开仓库；如果只想私密保存，需要相应套餐或改用其他托管。
-2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，已有提交）。连接你的远程仓库并 push：
+**当前已连接仓库**：[weijingwen676/mlinzwine.github.io](https://github.com/weijingwen676/mlinzwine.github.io)。GitHub Pages 的 Source 已设为 **GitHub Actions**。
 
-```bash
-git config user.name "你的名字"
-git config user.email "你的 GitHub 邮箱"
-git remote add origin https://github.com/<你的用户名>/wang-junwei-portfolio.git
-git push -u origin main
-```
-
-首次提交的作者暂用占位信息；如果想把作者改成你的 GitHub 身份，先配置好上面的 `user.name` / `user.email`，再执行：
-
-```bash
-git commit --amend --reset-author --no-edit
-```
-
-如果以后你把文件复制到一个没有 `.git` 的目录 / zip 里，则先用完整流程初始化：
-
-```bash
-git init -b main
-git add .
-git commit -m "Create Wang Junwei portfolio"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/wang-junwei-portfolio.git
-git push -u origin main
-```
-
-3. 打开仓库 **Settings → Pages → Build and deployment**，把 **Source** 选为 **GitHub Actions**。
-   仓库已带 `.github/workflows/pages.yml`，之后每次 push 到 `main` 都会自动检查并部署。
-4. 等 Actions 里的 `Deploy to GitHub Pages` 完成，访问：
+当前默认线上地址：
 
 ```text
-https://<你的用户名>.github.io/wang-junwei-portfolio/
+https://weijingwen676.github.io/mlinzwine.github.io/
 ```
 
-如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
+以后每次修改后 commit 并 push 到 `main`，`.github/workflows/pages.yml` 会自动检查站点并部署；Actions 跑完前刷新页面可能仍看到旧版本。
+
+> 注意：免费 `https://mlinzwine.github.io/` 这种“用户站点”要求 GitHub 用户名或组织名本身叫 `mlinzwine`。当前用户名是 `weijingwen676`，所以尽管仓库名叫 `mlinzwine.github.io`，免费地址仍是 `https://weijingwen676.github.io/mlinzwine.github.io/`。要用 `mlinzwine.com` 这种根域名，需要购买域名并绑定自定义域名（见下）。
+
+### 日常更新
+
+本机系统 Git CLI 仍可能报 `xcrun: invalid active developer path`。可以使用 GitHub Desktop，或者让助手协助推送；无论哪种方式，最终都是更新 `main` 触发 Actions。不要用手机访问 `127.0.0.1`，它只指向本机。
 
 > 网站文件约 820 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；网页视频换成高码率版本后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
-
-> 本机系统 `git` 目前可能报 `xcrun: error: invalid active developer path`，这是缺少 Xcode Command Line Tools 导致的。可先在终端运行 `xcode-select --install`，或安装 GitHub Desktop（File → Add Local Repository 选择本目录 → Publish repository）。本目录的 `.git` 已经准备好，不需要重新 `git init`。
 
 ### 部署后建议做两件事
 
@@ -147,22 +126,20 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 - 把 `index.html` 中两处相对路径的 `og:image` / `twitter:image` 改成部署后的完整地址（社交平台通常要求绝对 URL）：
 
 ```html
-<meta property="og:image" content="https://<你的用户名>.github.io/wang-junwei-portfolio/assets/img/og-cover.jpg">
-<meta name="twitter:image" content="https://<你的用户名>.github.io/wang-junwei-portfolio/assets/img/og-cover.jpg">
+<meta property="og:image" content="https://weijingwen676.github.io/mlinzwine.github.io/assets/img/og-cover.jpg">
+<meta name="twitter:image" content="https://weijingwen676.github.io/mlinzwine.github.io/assets/img/og-cover.jpg">
 ```
 
-### 换成 mlinzwine.com 这样的短地址
+### 绑定 mlinzwine.com
 
-GitHub Pages 默认地址会形如 `https://<用户名>.github.io/wang-junwei-portfolio/`。想要简单直白的网址，有两步可选：
+目前默认地址是 `https://weijingwen676.github.io/mlinzwine.github.io/`。如果买了 `mlinzwine.com`（2026-12-21 通过 Verisign WHOIS 查询当前没有匹配记录，购买前请以注册商为准），可以绑成正式的根域名：
 
-1. **免费方案**：你的 GitHub 用户名是 `weijingwen676`。把 Pages 仓库命名为 `weijingwen676.github.io`，地址就是 `https://weijingwen676.github.io/`；如果仓库仍叫 `wang-junwei-portfolio`，则地址为 `https://weijingwen676.github.io/wang-junwei-portfolio/`。
-2. **自定义域名方案**：购买 `mlinzwine.com`（2026-12-21 通过 Verisign WHOIS 查询当前没有匹配记录，购买前请以注册商为准）。
-   - DNS：`A` 记录 `@` 指向 `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`；`CNAME` 记录 `www` 指向 `<你的GitHub用户名>.github.io`。
-   - 在仓库 **Settings → Pages → Custom domain** 填入 `mlinzwine.com` 并保存，DNS 检查通过后开启 **Enforce HTTPS**。
-   - 在项目根目录放一个内容为 `mlinzwine.com` 的 `CNAME` 文件（GitHub 通常会自动生成；使用 Actions 部署时建议保留在仓库里）。
-   - 域名接好后，再把 `og:image`、`twitter:image` 和 canonical 更新为 `https://mlinzwine.com/...`。
+- DNS：`A` 记录 `@` 指向 `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`；`CNAME` 记录 `www` 指向 `weijingwen676.github.io`。
+- 在仓库 **Settings → Pages → Custom domain** 填入 `mlinzwine.com` 并保存，DNS 检查通过后开启 **Enforce HTTPS**。
+- 在项目根目录放一个内容为 `mlinzwine.com` 的 `CNAME` 文件（工作流会把它一起复制到发布目录）。
+- 域名接好后，再把 `og:image`、`twitter:image` 和 canonical 更新为 `https://mlinzwine.com/...`。
 
-域名注册与 DNS 解析需要你这边完成；购买后把域名发我，我可以继续把 CNAME、canonical 和分享卡片地址全部接好。
+域名注册与 DNS 解析需要你自己完成；购买后把域名告诉我，我可以继续把 CNAME、canonical 和分享卡片地址全部接好。
 
 ---
 
@@ -306,7 +283,7 @@ node tools/check-site.mjs
 
 ## 还需要你补充的信息
 
-1. **GitHub 仓库与推送授权**：已确认你的 GitHub 用户名是 `weijingwen676`，主页目前还没有仓库。需要新建一个空仓库（免费短地址可用 `weijingwen676.github.io`；想用 `mlinzwine.com` 则先购买域名），并完成一次推送授权：安装 GitHub Desktop 登录，或生成一个只对该仓库有 Contents 写权限、短期有效的 fine-grained token。
+1. **自定义域名（可选）**：若想把目前的 `https://weijingwen676.github.io/mlinzwine.github.io/` 换成 `https://mlinzwine.com/`，需要先注册域名；余额/购买和实名由你完成，买完我可以接 CNAME 与分享图。
 2. **《大明劫》最终版**：当前源文件为带「样片」水印的版本。
 3. **详细版简历（可选）**：网站履历已依据最新简历补全；下载的 PDF 仍是原有 2 页设计版。如需同步，可发一份最新 PDF。
 4. **录音师协会奖项等级（可选）**：目前按“中国录音师协会 2025 声音设计与作品创新技能大赛 · 获奖”列出；拿到具体等级后可补上。
