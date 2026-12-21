@@ -70,7 +70,7 @@ node tools/serve.mjs 8766 --open
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 新建一个空仓库，例如 `wang-junwei-portfolio`（不要勾选 README / .gitignore / License）。
+1. 在 GitHub 新建一个空仓库，例如 `wang-junwei-portfolio`（不要勾选 README / .gitignore / License）。免费账户的 GitHub Pages 需要公开仓库；如果你只想私密保存，需要相应套餐或改用其他托管。
 2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，含首次提交）。连接你的远程仓库并 push：
 
 ```bash
@@ -107,7 +107,9 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 
 如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
 
-> 仓库约 623 MB，首次部署需要几分钟。GitHub Pages 站点上限约 1 GB；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB，正好在限制内）。以后如果继续加入大量无损 WAV，建议把新作品另存为 320 kbps MP3 或把大文件放到 Releases 作为「无损下载」，页面只保留轻量播放文件。
+> 网站文件约 623 MB，本地 `.git` 约 600 MB，合计约 1.2 GB；首次 push 会比较慢，也可能收到 GitHub 关于大仓库的提示。GitHub Pages 站点上限约 1 GB；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB，正好在限制内）。以后如果继续加入大量无损 WAV，建议把新作品另存为 320 kbps MP3 / FLAC 供网页播放，或把大文件放到 Releases 作为「无损下载」。
+
+> 本机系统 `git` 目前可能报 `xcrun: error: invalid active developer path`，这是缺少 Xcode Command Line Tools 导致的。可先在终端运行 `xcode-select --install`，或安装 GitHub Desktop（File → Add Local Repository 选择本目录 → Publish repository）。本目录的 `.git` 已经准备好，不需要重新 `git init`。
 
 ### 部署后建议做两件事
 
