@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# local tooling / editors
+node_modules/
+.vscode/
+.idea/
+*.log
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# local previews and CI staging
+_site/
+*.zip

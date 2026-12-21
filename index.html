@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="prussian" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>王俊崴 Wang Junwei — 作曲 / 影视配乐 / 声音设计</title>
+  <meta name="description" content="王俊崴（穆之 MlinzWine）作品集：影视配乐、管弦、舞台、电子、流行与 AIGC 声音设计作品，可按风格筛选试听。">
+  <meta name="author" content="Wang Junwei">
+  <meta name="theme-color" content="#07141d">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="王俊崴 Wang Junwei — 作品集">
+  <meta property="og:description" content="以声入画。电影配乐、舞台音乐、流行与 AIGC 声音设计，一次听完。">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="王俊崴 Wang Junwei — 作品集">
+  <meta name="twitter:description" content="以声入画。电影配乐、舞台音乐、流行与 AIGC 声音设计。">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-sc-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/posters/damingjie.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var palettes = ["prussian", "verdigris", "aubergine", "iris", "celadon", "ultramarine"];
+        var saved = localStorage.getItem("wj-palette");
+        if (saved && palettes.indexOf(saved) !== -1) d.dataset.palette = saved;
+        var lang = localStorage.getItem("wj-lang");
+        if (lang !== "zh" && lang !== "en") {
+          lang = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+        }
+        d.dataset.lang = lang;
+        d.lang = lang === "zh" ? "zh-CN" : "en";
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !sessionStorage.getItem("wj-intro")) d.classList.add("intro");
+      } catch (e) {}
+      d.classList.add("js");
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "王俊崴",
+    "alternateName": ["Wang Junwei", "穆之 MlinzWine"],
+    "jobTitle": "Composer / Screen Composer / Sound Designer",
+    "alumniOf": "Beijing Film Academy",
+    "address": { "@type": "PostalAddress", "addressLocality": "Beijing", "addressCountry": "CN" },
+    "sameAs": ["https://music.163.com/#/artist?id=51377137"],
+    "knowsAbout": ["Film scoring", "Sound design", "Music production", "AIGC audio", "Orchestration"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#works" data-i18n="a11y.skip">跳到作品</a>
+
+  <!-- Icon + logo sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="29.5" fill="none" stroke="currentColor" stroke-width=".85" opacity=".42"/>
+        <circle cx="32" cy="32" r="25.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".25"/>
+        <path d="M15.8 22.4 22.8 43.8 32 28.1 41.2 43.8 48.2 22.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M48.2 22.4V36.6c0 7-4.8 11.2-11.4 11.2-2.6 0-4.7-.6-6.3-1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 5.2 35.5 10.5 32 15.8 28.5 10.5Z" fill="var(--accent)"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.2 12 8 5.2Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.1" fill="currentColor"/><rect x="13.6" y="5" width="4" height="14" rx="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.2 5.2v13.6M18.4 5.8v12.4L9.3 12 18.4 5.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.8 5.2v13.6M5.6 5.8v12.4L14.7 12 5.6 5.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.3L12 5.7v12.6l-4.7-3.8H4V9.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M4 9.5h3.3L12 5.7v12.6l-4.7-3.8H4V9.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m15.4 9.2 5.2 5.6m0-5.6-5.2 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 5 2.9 7.6 8.5 8.5-5.6.9-7.9 3.5-8.5 8.5-.6-5-2.9-7.6-8.5-8.5 5.6-.9 7.9-3.5 8.5-8.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.3" y="5.5" width="17.4" height="13" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 5.5v13M17 5.5v13M3.3 9.5h3.7M3.3 14.5h3.7M17 9.5h3.7M17 14.5h3.7" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Opening veil -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__mark"><use href="#i-mark"></use></svg>
+      <p class="loader__label" data-i18n="loader.label">SELECTED WORKS</p>
+      <p class="loader__year" data-i18n="loader.year">2026</p>
+    </div>
+    <div class="loader__track"><span></span></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="王俊崴 / Wang Junwei — home">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brand.name">王俊崴</span>
+          <span class="brand__sub" data-i18n="brand.sub">WANG JUNWEI</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航" data-i18n-aria="nav.primary">
+        <a href="#works" data-nav="works" data-i18n="nav.works">作品</a>
+        <a href="#about" data-nav="about" data-i18n="nav.about">关于</a>
+        <a href="#journey" data-nav="journey" data-i18n="nav.journey">履历</a>
+        <a href="#discography" data-nav="discography" data-i18n="nav.releases">发行</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-netease" href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="nav.netease">网易云音乐</span>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+        <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch to English" data-i18n-aria="lang.switchLabel" title="切换到英文" data-i18n-title="lang.switchLabel">
+          <span class="lang-switch__option lang-switch__option--zh" lang="zh">中</span>
+          <span class="lang-switch__option lang-switch__option--en" lang="en">EN</span>
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn palette-toggle" id="paletteOpen" type="button" aria-label="选择配色" data-i18n-aria="palette.open" title="选择配色" data-i18n-title="palette.open" aria-haspopup="dialog" aria-controls="paletteDialog">
+          <span class="palette-toggle__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuOpen" type="button" aria-label="打开菜单" data-i18n-aria="nav.menu" title="打开菜单" data-i18n-title="nav.menu" aria-haspopup="dialog" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <dialog class="menu-dialog" id="mobileMenu" aria-labelledby="menuTitle">
+    <div class="menu-dialog__inner">
+      <div class="menu-dialog__top">
+        <a class="brand" href="#top" data-menu-link>
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+          <span class="brand__text">
+            <span class="brand__name" data-i18n="brand.name">王俊崴</span>
+            <span class="brand__sub" data-i18n="brand.sub">WANG JUNWEI</span>
+          </span>
+        </a>
+        <button class="icon-btn" id="menuClose" type="button" aria-label="关闭菜单" data-i18n-aria="menu.close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="section-label menu-dialog__label" id="menuTitle" data-i18n="menu.title">导航</p>
+      <nav class="menu-nav" aria-label="移动端导航" data-i18n-aria="nav.mobile">
+        <a href="#works" data-menu-link><span>01</span><strong data-i18n="menu.works">作品</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="#about" data-menu-link><span>02</span><strong data-i18n="menu.about">关于</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="#journey" data-menu-link><span>03</span><strong data-i18n="menu.journey">履历</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="#discography" data-menu-link><span>04</span><strong data-i18n="menu.releases">发行</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="#contact" data-menu-link><span>05</span><strong data-i18n="menu.contact">联系</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </nav>
+      <div class="menu-dialog__bottom">
+        <p data-i18n="menu.note">作曲 · 影视配乐 · 声音设计</p>
+        <div class="menu-dialog__links">
+          <a href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.netease">网易云音乐</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a href="assets/docs/Wang-Junwei-CV-zh.pdf" download="王俊崴-简历-中文.pdf"><span data-i18n="journey.cv">下载简历 PDF</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main class="site-main" id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__glow hero__glow--a"></span>
+        <span class="hero__glow hero__glow--b"></span>
+        <span class="hero__staff"></span>
+        <span class="hero__rings"><i></i><i></i><i></i></span>
+      </div>
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            <span class="hero__edition">PORTFOLIO — 2026</span>
+            <span class="hero__rule" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">作曲 · 影视配乐 · 声音设计</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-line" data-i18n="hero.title1">以声</span>
+            <span class="hero__title-line" data-i18n="hero.title2">入画</span>
+          </h1>
+          <p class="hero__motto" data-i18n="hero.motto">SOUND, MADE VISIBLE.</p>
+          <p class="hero__intro" data-i18n="hero.intro">2026 年毕业于北京电影学院作曲与作曲技术理论（影视配乐方向）。在电影、舞台、流行与电子之间工作，也把声音设计与 AIGC 音频带入项目。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#works">
+              <span data-i18n="hero.cta.listen">进入聆听室</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.cta.netease">网易云音乐</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__feature-wrap">
+          <p class="hero__feature-kicker"><span data-i18n="hero.feature.year">FEATURED SCORE · 2026</span><span>01 / <span id="heroFilmCount">05</span></span></p>
+          <article class="hero-feature" id="heroFeature">
+            <img class="hero-feature__img" src="assets/img/posters/damingjie.webp" alt="" width="1600" height="900" fetchpriority="high">
+            <span class="hero-feature__shade" aria-hidden="true"></span>
+            <span class="hero-feature__frame" aria-hidden="true"></span>
+            <div class="hero-feature__top">
+              <span class="hero-feature__chip" data-i18n="hero.feature.label">毕业作品 · 原创电影配乐</span>
+              <span class="hero-feature__time" id="heroFeatureTime">11:19</span>
+            </div>
+            <div class="hero-feature__orbit" aria-hidden="true">
+              <svg class="hero-feature__orbit-text" viewBox="0 0 120 120">
+                <defs><path id="heroOrbitPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+                <text><textPath href="#heroOrbitPath">ORIGINAL SCORE · DAMINGJIE · 2026 · </textPath></text>
+              </svg>
+              <span class="hero-feature__play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            </div>
+            <div class="hero-feature__bottom">
+              <p class="hero-feature__small">ORIGINAL SCORE · 2026</p>
+              <h2 class="hero-feature__title" id="heroFeatureTitle">大明劫</h2>
+              <p class="hero-feature__subtitle" id="heroFeatureSubtitle">WANG JUNWEI</p>
+            </div>
+            <button class="hero-feature__hit" id="heroFeatureBtn" type="button">
+              <span class="sr-only" data-i18n="hero.feature.watch">观看影片</span>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <div class="wrap hero__footer">
+        <div class="hero__stats">
+          <div><strong id="statWorks">35</strong><span data-i18n="hero.stats.works">件作品</span></div>
+          <div><strong id="statFilms">05</strong><span data-i18n="hero.stats.films">部影像作品</span></div>
+          <div><strong id="statReleases">09</strong><span data-i18n="hero.stats.releases">张网易云发行</span></div>
+        </div>
+        <div class="hero__footer-meta">
+          <span data-i18n="hero.location">北京 · 中国</span>
+          <i aria-hidden="true"></i>
+          <span data-i18n="hero.school">北京电影学院 · 2026</span>
+        </div>
+        <a class="hero__scroll" href="#works">
+          <span data-i18n="hero.scroll">向下聆听</span>
+          <span class="hero__scroll-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"></use></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span data-i18n="ticker.0">电影配乐</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.1">管弦写作</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.2">舞台声音</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.3">电子音乐</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.4">流行与说唱</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.5">AIGC 声音设计</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+        </div>
+        <div class="ticker__group">
+          <span data-i18n="ticker.0">电影配乐</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.1">管弦写作</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.2">舞台声音</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.3">电子音乐</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.4">流行与说唱</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          <span data-i18n="ticker.5">AIGC 声音设计</span><svg class="ticker__star" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Works -->
+    <section class="works section" id="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <header class="section-head works-head reveal" data-reveal>
+          <p class="section-label" data-i18n="works.label">01 — 聆听室</p>
+          <div class="works-heading-row">
+            <h2 class="section-title" id="works-title" data-i18n="works.title">聆听室</h2>
+            <p class="section-lead" data-i18n="works.lead">从电影配乐到流行、电子与 AIGC 声音设计。先选一个风格，再按下播放。带影像的作品会以影院模式打开。</p>
+          </div>
+        </header>
+
+        <div class="works-toolbar">
+          <div class="filter-row" id="filterRow" role="group" aria-label="按风格筛选" data-i18n-aria="works.filterLabel"></div>
+          <div class="works-toolbar__row">
+            <div class="works-count" aria-live="polite">
+              <span id="worksCount">显示 35 / 35 件作品</span>
+              <span class="works-hint"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-spark"></use></svg><span data-i18n="works.hint">点击封面即可播放或观看</span></span>
+            </div>
+            <div class="works-actions">
+              <div class="search-box">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+                <label class="sr-only" for="worksSearch" data-i18n="works.searchLabel">搜索作品</label>
+                <input id="worksSearch" type="search" autocomplete="off" placeholder="搜索作品、风格或关键词" data-i18n-placeholder="works.search">
+                <button class="search-box__clear" id="searchClear" type="button" hidden aria-label="清除搜索" data-i18n-aria="works.clearSearch">
+                  <svg class="icon icon--xs" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+              <button class="btn btn--small btn--outline" id="playAllButton" type="button" aria-label="播放当前筛选中的所有音频作品" data-i18n-aria="works.playAllLabel">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>
+                <span data-i18n="works.playAll">播放本组</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <noscript>
+            <p class="noscript-note">作品库需要启用 JavaScript 才能筛选与播放。也可以直接前往 <a href="https://music.163.com/#/artist?id=51377137">网易云音乐</a> 收听。</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section-head about-head" data-reveal>
+          <p class="section-label" data-i18n="about.label">02 — 关于</p>
+          <h2 class="section-title section-title--about" id="about-title">
+            <span data-i18n="about.title1">在画面之外，</span><br>
+            <em data-i18n="about.title2">为情绪作曲。</em>
+          </h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__portrait-wrap" data-reveal>
+            <figure class="portrait">
+              <img src="assets/img/portrait.jpg" alt="王俊崴肖像" data-i18n-alt="about.portraitAlt" width="520" height="520" loading="lazy" decoding="async">
+              <figcaption class="portrait__caption"><span>WANG JUNWEI</span><span>BFA · 2026</span></figcaption>
+            </figure>
+            <div class="about__signature">
+              <p class="about__alias-label" data-i18n="about.aliasLabel">网易云音乐人</p>
+              <a class="about__alias" href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer" data-i18n="about.aliasName">穆之 MlinzWine</a>
+              <a class="text-link about__cv" href="assets/docs/Wang-Junwei-CV-zh.pdf" download="王俊崴-简历-中文.pdf">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+                <span data-i18n="about.cv">下载简历（中文 PDF）</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="about__text" data-reveal>
+            <p class="about__lead" data-i18n="about.lead">北京电影学院 2026 届作曲与作曲技术理论（影视配乐方向）本科毕业生。能独立完成从作曲编曲、声音设计到后期混录的全流程。</p>
+            <p class="about__body" data-i18n="about.body">累计为数十部毕业联合作业、话剧、AI 短片与商业项目担任作曲及声音指导。作品曾获中国创新影像大赛专业组二等奖、北京国际电影节跨界新媒体影像奖等。</p>
+            <dl class="about__facts">
+              <div><dt data-i18n="about.fact.base">常驻</dt><dd data-i18n="about.fact.baseValue">北京</dd></div>
+              <div><dt data-i18n="about.fact.education">教育</dt><dd data-i18n="about.fact.educationValue">北京电影学院 · 2026</dd></div>
+              <div><dt data-i18n="about.fact.alias">别名</dt><dd data-i18n="about.fact.aliasValue">穆之 MlinzWine</dd></div>
+              <div><dt data-i18n="about.fact.focus">创作重心</dt><dd data-i18n="about.fact.focusValue">电影 · 舞台 · 流行 · 电子</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="practice">
+          <header class="practice__head" data-reveal>
+            <p class="section-label" data-i18n="practice.label">创作与制作</p>
+            <h3 class="practice__title" data-i18n="practice.title">作曲、制作与声音后期，在同一张桌上完成。</h3>
+            <p class="practice__lead" data-i18n="practice.lead">从第一个动机到最后的终混，尽量把整条链路握在自己手里。</p>
+          </header>
+          <div class="capability-grid" id="capabilityGrid"></div>
+          <div class="tool-row" data-reveal>
+            <span class="tool-row__label" data-i18n="practice.tools">常用工具</span>
+            <p class="tool-row__value" data-i18n="practice.toolsValue">Logic · Cubase · Pro Tools · Wwise · MIDI · Notation</p>
+          </div>
+        </div>
+
+        <div class="recognition">
+          <header class="recognition__head" data-reveal>
+            <p class="section-label" data-i18n="recognition.label">获奖与入围</p>
+            <h3 class="recognition__title" data-i18n="recognition.title">被看见的时刻。</h3>
+          </header>
+          <div class="recognition__list" id="recognitionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="journey section" id="journey" aria-labelledby="journey-title">
+      <div class="wrap journey__wrap">
+        <header class="journey__intro" data-reveal>
+          <p class="section-label" data-i18n="journey.label">03 — 履历</p>
+          <h2 class="section-title" id="journey-title" data-i18n="journey.title">从课堂，到片场。</h2>
+          <p class="section-lead" data-i18n="journey.intro">创作、行业、教育与社团四条线索。</p>
+          <div class="journey__tabs" id="journeyTabs" role="tablist" aria-label="选择履历类别" data-i18n-aria="journey.tabsLabel"></div>
+          <a class="text-link journey__cv" href="assets/docs/Wang-Junwei-CV-zh.pdf" download="王俊崴-简历-中文.pdf">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span data-i18n="journey.cv">下载简历 PDF</span>
+          </a>
+        </header>
+        <div class="journey__panels" id="journeyPanels"></div>
+      </div>
+    </section>
+
+    <!-- Discography -->
+    <section class="discography" id="discography" aria-labelledby="discography-title">
+      <div class="wrap">
+        <header class="discography__head" data-reveal>
+          <div>
+            <p class="section-label" data-i18n="discography.label">04 — 网易云发行</p>
+            <h2 class="section-title section-title--small" id="discography-title" data-i18n="discography.title">在网易云，继续听。</h2>
+          </div>
+          <div class="discography__intro">
+            <p data-i18n="discography.lead">已发行专辑与单曲，完整目录在网易云音乐持续更新。</p>
+            <div class="discography__actions">
+              <a class="btn btn--primary btn--small" href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="discography.profile">打开音乐人主页</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+              <div class="discography__arrows">
+                <button class="icon-btn" id="albumsPrev" type="button" aria-label="向左滚动专辑" data-i18n-aria="discography.scrollLeft">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                </button>
+                <button class="icon-btn" id="albumsNext" type="button" aria-label="向右滚动专辑" data-i18n-aria="discography.scrollRight">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section class="album-scroller" id="albumScroller" tabindex="0" aria-label="网易云发行作品" data-i18n-aria="discography.shelf"></section>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <div class="contact__copy" data-reveal>
+          <p class="section-label" data-i18n="contact.label">05 — 联系</p>
+          <h2 class="contact__title" id="contact-title">
+            <span data-i18n="contact.title1">下一段画面，</span><br>
+            <em data-i18n="contact.title2">等它的声音。</em>
+          </h2>
+          <p class="contact__body" data-i18n="contact.body">关于电影、舞台、短片与音乐制作的合作，欢迎来聊。</p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="contact.netease">前往网易云音乐</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="assets/docs/Wang-Junwei-CV-zh.pdf" download="王俊崴-简历-中文.pdf">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="contact.cv">下载简历 PDF</span>
+            </a>
+            <a class="btn btn--ghost" id="contactEmail" href="#" hidden>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              <span data-i18n="contact.email">发邮件</span>
+            </a>
+          </div>
+          <p class="contact__available"><span class="status-dot" aria-hidden="true"></span><span data-i18n="contact.available">更多作品持续更新</span></p>
+        </div>
+        <div class="contact__mark" aria-hidden="true">
+          <svg class="contact__orbit" viewBox="0 0 300 300">
+            <defs><path id="contactOrbitPath" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0"/></defs>
+            <circle cx="150" cy="150" r="138" class="contact__orbit-line"/>
+            <circle cx="150" cy="150" r="100" class="contact__orbit-line contact__orbit-line--inner"/>
+            <text><textPath href="#contactOrbitPath">SOUND · IMAGE · STORY · SCORE · SOUND · IMAGE · STORY · SCORE · </textPath></text>
+          </svg>
+          <span class="contact__monogram">WJ</span>
+          <svg class="contact__small-mark"><use href="#i-mark"></use></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="footer-brand" href="#top" aria-label="王俊崴 / Wang Junwei — home">
+        <svg class="footer-brand__mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+        <span><strong data-i18n="brand.name">王俊崴</strong><em data-i18n="footer.roles">作曲 / 配乐 / 声音设计</em></span>
+      </a>
+      <p class="footer-alias"><span data-i18n="footer.alias">穆之 MlinzWine</span><i></i><span data-i18n="footer.updated">持续更新中</span></p>
+      <div class="footer-links">
+        <a href="https://music.163.com/#/artist?id=51377137" target="_blank" rel="noopener noreferrer" data-i18n="nav.netease">网易云音乐</a>
+        <a href="assets/docs/Wang-Junwei-CV-zh.pdf" download="王俊崴-简历-中文.pdf" data-i18n="about.cv">下载简历（中文 PDF）</a>
+        <a href="#top" class="footer-top" data-i18n="footer.backToTop">回到顶部</a>
+      </div>
+      <p class="footer-copy">© <span id="footerYear">2026</span> Wang Junwei</p>
+    </div>
+  </footer>
+
+  <!-- Audio player -->
+  <aside class="player" id="player" hidden aria-label="音频播放器" data-i18n-aria="player.label">
+    <div class="player__inner">
+      <button class="player__track" id="playerTrack" type="button" aria-label="定位到当前作品" data-i18n-aria="player.locate">
+        <span class="player__thumb" id="playerThumb" aria-hidden="true"></span>
+        <span class="player__meta">
+          <span class="player__eyebrow" data-i18n="player.nowPlaying">正在播放</span>
+          <span class="player__title" id="playerTitle">—</span>
+        </span>
+      </button>
+      <div class="player__controls">
+        <button class="player__btn" id="playerPrev" type="button" aria-label="上一首" data-i18n-aria="player.prev"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <button class="player__btn player__btn--play" id="playerPlay" type="button" aria-label="播放" data-i18n-aria="player.play">
+          <svg class="icon player__icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+          <svg class="icon player__icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+        </button>
+        <button class="player__btn" id="playerNext" type="button" aria-label="下一首" data-i18n-aria="player.next"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+      </div>
+      <div class="player__timeline">
+        <span class="player__time" id="playerCurrent">0:00</span>
+        <div class="player__wave" id="playerWave">
+          <div class="player__wave-layer player__wave-layer--base" id="playerWaveBase"></div>
+          <div class="player__wave-layer player__wave-layer--played" id="playerWavePlayed"></div>
+          <input class="player__seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" data-i18n-aria="player.seek">
+        </div>
+        <span class="player__time" id="playerTotal">0:00</span>
+      </div>
+      <div class="player__side">
+        <div class="player__volume">
+          <button class="player__btn player__btn--small" id="playerMute" type="button" aria-label="静音" data-i18n-aria="player.mute" aria-pressed="false">
+            <svg class="icon player__icon-volume" aria-hidden="true"><use href="#i-volume"></use></svg>
+            <svg class="icon player__icon-muted" aria-hidden="true"><use href="#i-volume-off"></use></svg>
+          </button>
+          <input id="playerVolume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="音量" data-i18n-aria="player.volume">
+        </div>
+        <span class="player__queue" id="playerQueue"></span>
+        <button class="player__btn player__btn--small player__close" id="playerClose" type="button" aria-label="关闭播放器" data-i18n-aria="player.close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Video cinema dialog -->
+  <dialog class="video-dialog" id="videoDialog" aria-labelledby="videoTitle">
+    <div class="video-dialog__shell">
+      <button class="icon-btn video-dialog__close" id="videoClose" type="button" aria-label="关闭影片" data-i18n-aria="video.close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div class="video-dialog__screen">
+        <video id="videoPlayer" controls playsinline preload="none"></video>
+      </div>
+      <div class="video-dialog__meta">
+        <p class="section-label" data-i18n="video.nowShowing">正在放映</p>
+        <h2 id="videoTitle">大明劫</h2>
+        <p class="video-dialog__meta-line" id="videoMeta"></p>
+        <p class="video-dialog__desc" id="videoDesc"></p>
+        <p class="video-dialog__duration"><span data-i18n="video.duration">时长</span><span id="videoDuration">—</span></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Palette dialog -->
+  <dialog class="palette-dialog" id="paletteDialog" aria-labelledby="paletteTitle">
+    <div class="palette-dialog__head">
+      <div>
+        <p class="section-label" data-i18n="palette.label">色彩实验室</p>
+        <h2 id="paletteTitle" data-i18n="palette.title">选择你的观看氛围。</h2>
+        <p class="palette-dialog__lead" data-i18n="palette.lead">六套以青色、普鲁士蓝与紫色为基调的小众配色。选择会保存在这台设备上。</p>
+      </div>
+      <button class="icon-btn" id="paletteClose" type="button" aria-label="关闭色彩实验室" data-i18n-aria="palette.close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-dialog__foot">
+      <button class="btn btn--primary btn--small" id="paletteDone" type="button" data-i18n="palette.done">完成</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/works-data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

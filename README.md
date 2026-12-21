@@ -1,0 +1,274 @@
+# 王俊崴 Wang Junwei — 个人作品集
+
+> 以声入画。Sound, made visible.
+
+<p>
+  <img src="docs/preview-desktop.jpg" alt="桌面版预览：首页" width="68%">
+  <img src="docs/preview-mobile.jpg" alt="手机版预览：首页" width="24%">
+</p>
+
+一个以**作品**为先的作曲家个人网站：35 件作品按 5 种风格归类，可筛选、搜索、连续播放；电影作品以影院弹窗打开。纯静态 HTML / CSS / JavaScript，无框架、无构建步骤、无第三方运行时依赖。
+
+- 中文 / English 全站切换（包括作品说明、筛选、播放器、弹窗、配色面板）
+- 6 套以青色、普鲁士蓝、紫色为基调的配色，可实时切换并记住选择
+- 自制 SVG logo、内嵌波形播放器、进度拖动、上一首/下一首、音量、系统媒体键
+- 网易云音乐人主页直达（穆之 MlinzWine）
+- 所有字体自托管；所有作品与海报存放在项目内
+- 适合长期迭代：项目内容与 UI 分离，GitHub Actions 自动发布
+
+---
+
+## 当前内容
+
+| 项目 | 数量 |
+| --- | --- |
+| 全部作品 | 35 |
+| 音频作品 | 30（WAV 12 / MP3 18） |
+| 影像作品 | 5（MP4） |
+| 风格分类 | 影视与管弦 10 / 舞台与室内乐 4 / 电子与实验 5 / 流行·说唱·摇滚 7 / 氛围与声音设计 9 |
+| 网易云已发行封面 | 9 |
+| 配色方案 | 6 |
+
+去重规则：同一作品同时存在 WAV 与 MP3 副本时，优先保留 **WAV**（例如 `aigc音乐/` 下的无损母带）。`aigc音乐_副本`、`转格式工程` 等重复目录没有重复入库。影像只选了一个可用于网页的版本。
+
+另外发现并合并了 2 组**文件名不同但文件内容完全相同**的音频：
+
+- `伴奏.mp3` 与 `Irene 昭君.mp3` → 保留《Irene · 昭君》，旧名作为搜索别名；
+- `王超越毕联.mp3` 与 `摇滚实验.mp3` → 保留《摇滚实验》，旧名作为搜索别名，并把「王超越毕联」写进作品说明。
+
+因此最终为 **35 张完全独立的作品卡片**。旧文件名写在对应条目的 `aliases` 字段里，搜索「伴奏」「王超越毕联」仍能找到它们。以后若有真正独立的伴奏或另一个版本，再补入即可。
+
+### 聆听室界面
+
+![聆听室 / The Listening Room](docs/preview-works.jpg)
+
+> 影像作品《大明劫》的源文件本身带有「样片」水印；网页版沿用该版本。等最终版出来，替换 `assets/media/video/damingjie.mp4` 与 `assets/img/posters/damingjie.webp` 即可。
+
+---
+
+## 预览
+
+### 推荐：本地 Range 服务器
+
+```bash
+cd wang-junwei-portfolio
+node tools/serve.mjs --open
+# 默认 http://127.0.0.1:8080/
+# 指定端口 + 自动打开浏览器：
+node tools/serve.mjs 8766 --open
+```
+
+需要 Node.js 18+。这个零依赖小服务器支持 **HTTP Range**，所以大 WAV / MP4 的进度拖动、从中间播放才不会失效。
+
+> 直接双击 `index.html` 也能看到大部分内容，但 Chrome 会因 `file://` 的 CORS 政策拒绝加载自托管字体，部分浏览器的大文件拖动也可能不工作。正式预览与交付请用 `tools/serve.mjs` 或线上部署。
+
+### 线上部署
+
+推荐 GitHub Pages，见下文。
+
+---
+
+## 发布到 GitHub Pages
+
+1. 在 GitHub 新建一个空仓库，例如 `wang-junwei-portfolio`（不要勾选 README / .gitignore / License）。
+2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，含首次提交）。连接你的远程仓库并 push：
+
+```bash
+git config user.name "你的名字"
+git config user.email "你的 GitHub 邮箱"
+git remote add origin https://github.com/<你的用户名>/wang-junwei-portfolio.git
+git push -u origin main
+```
+
+首次提交的作者暂用占位信息；如果想把作者改成你的 GitHub 身份，先配置好上面的 `user.name` / `user.email`，再执行：
+
+```bash
+git commit --amend --reset-author --no-edit
+```
+
+如果以后你把文件复制到一个没有 `.git` 的目录 / zip 里，则先用完整流程初始化：
+
+```bash
+git init -b main
+git add .
+git commit -m "Create Wang Junwei portfolio"
+git branch -M main
+git remote add origin https://github.com/<你的用户名>/wang-junwei-portfolio.git
+git push -u origin main
+```
+
+3. 打开仓库 **Settings → Pages → Build and deployment**，把 **Source** 选为 **GitHub Actions**。
+   仓库已带 `.github/workflows/pages.yml`，之后每次 push 到 `main` 都会自动检查并部署。
+4. 等 Actions 里的 `Deploy to GitHub Pages` 完成，访问：
+
+```text
+https://<你的用户名>.github.io/wang-junwei-portfolio/
+```
+
+如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
+
+> 仓库约 623 MB，首次部署需要几分钟。GitHub Pages 站点上限约 1 GB；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB，正好在限制内）。以后如果继续加入大量无损 WAV，建议把新作品另存为 320 kbps MP3 或把大文件放到 Releases 作为「无损下载」，页面只保留轻量播放文件。
+
+### 部署后建议做两件事
+
+- 在仓库 **Settings → Social preview** 上传 `assets/img/og-cover.jpg`，否则分享卡片不一定好看。
+- 把 `index.html` 中两处相对路径的 `og:image` / `twitter:image` 改成部署后的完整地址（社交平台通常要求绝对 URL）：
+
+```html
+<meta property="og:image" content="https://<你的用户名>.github.io/wang-junwei-portfolio/assets/img/og-cover.jpg">
+<meta name="twitter:image" content="https://<你的用户名>.github.io/wang-junwei-portfolio/assets/img/og-cover.jpg">
+```
+
+自定义域名：在 Pages 设置里填入域名并按提示配置 DNS；GitHub 会自动处理 HTTPS。自定义域名后把上面的 OG 地址同步替换即可。
+
+---
+
+## 文件结构
+
+```text
+wang-junwei-portfolio/
+├── index.html               页面结构与全部静态内容
+├── assets/
+│   ├── css/styles.css       视觉、6 套配色 token、响应式、动效
+│   ├── js/
+│   │   ├── works-data.js    35 件作品的数据（最常改的文件）
+│   │   ├── content.js       链接、配色文案、履历、专辑、中英文文案
+│   │   └── app.js           播放器、筛选、搜索、弹窗、i18n、主题
+│   ├── img/
+│   │   ├── logo-mark.svg / logo-mark-dark.svg
+│   │   ├── favicon.svg / apple-touch-icon.png
+│   │   ├── og-cover.jpg
+│   │   ├── portrait.jpg
+│   │   ├── posters/         5 张影像海报（WebP）
+│   │   └── albums/          9 张网易云发行封面（WebP）
+│   ├── fonts/               自托管 WOFF2 字体 + OFL 授权文件
+│   ├── media/
+│   │   ├── audio/           30 个音频文件（12 WAV + 18 MP3）
+│   │   └── video/           5 个 MP4（faststart）
+│   └── docs/Wang-Junwei-CV-zh.pdf
+├── docs/                    桌面 / 手机预览图
+├── tools/
+│   ├── serve.mjs            Range 本地服务器
+│   └── check-site.mjs       发布前完整性检查
+├── .github/workflows/pages.yml
+├── robots.txt
+├── README.md
+├── .gitignore / .gitattributes / .nojekyll
+```
+
+---
+
+## 怎么改内容
+
+| 想改什么 | 改哪里 |
+| --- | --- |
+| 增加 / 删除作品、改作品标题与文案 | `assets/js/works-data.js` |
+| 邮箱、网易云链接 | `assets/js/content.js` → `SITE.links` |
+| 联系邮箱按钮 | 在 `SITE.links.email` 填入邮箱后自动显示；留空则自动隐藏 |
+| 关于、能力、获奖、履历、专辑 | `assets/js/content.js` → `SITE` 与 `I18N` |
+| 简历 PDF | 替换 `assets/docs/Wang-Junwei-CV-zh.pdf` |
+| 个人照片 | 替换 `assets/img/portrait.jpg`（建议 4:5 竖版，当前是简历证件照裁切处理版） |
+| 配色名称 / 说明 / 色块 | `assets/js/content.js` → `SITE.palettes` + `assets/css/styles.css` 顶部 `html[data-palette="..."]` 变量 |
+| 首页标题、导航等界面词 | `assets/js/content.js` → `I18N.zh` / `I18N.en` |
+| 社交分享图 | 替换 `assets/img/og-cover.jpg`（1200×630），并更新 meta 绝对地址 |
+| 配色初始化 / 主题色 | `html[data-palette]` CSS 变量；`app.js` 无需改 |
+
+### 新增一件作品
+
+1. 把文件放进 `assets/media/audio/` 或 `assets/media/video/`。文件名建议用英文小写 + 连字符，避免空格。
+2. 在 `assets/js/works-data.js` 的数组里复制一条同类条目，修改以下字段：
+
+```json
+{
+  "id": "new-work",
+  "title": { "zh": "新作品", "en": "New Work" },
+  "desc": { "zh": "一句中文说明。", "en": "One-line description." },
+  "category": "screen",
+  "tags": ["film", "orchestral"],
+  "kind": "audio",
+  "src": "assets/media/audio/new-work.wav",
+  "duration": 125.4,
+  "format": "WAV",
+  "wave": [12, 45, 62, 30]
+}
+```
+
+- `category` 只能是 `screen` / `stage` / `electronic` / `pop` / `ambient`。
+- `tags` 可从 `content.js` 的 `SITE.tags` 里选；新标签要先在那里加上中英文。
+- `duration` 是秒数。
+- `wave` 是 0–100 的振幅数组，可省略：省略后播放器和封面会自动生成占位波形。若要有真实波形，需要从音频分析得到；当前版本可以直接让助手补跑一次媒体分析。
+- `aliases` 可选，用于保留同一作品的旧名 / 别名，仍可被搜索到。
+- 影像作品额外要有 `"poster"` 与 `"posterPosition"`；格式为 `"video"` / `"MP4"`。
+
+3. 运行检查：
+
+```bash
+node tools/check-site.mjs
+```
+
+4. 提交并 push；Pages 会自动更新。
+
+### 新增专辑封面
+
+在 `SITE.albums` 里新增对象（`id` 使用网易云专辑 ID），并把对应封面图存为 `assets/img/albums/<id>.webp`。链接会自动指向 `https://music.163.com/#/album?id=<id>`。
+
+### 修改个人照片 / 简历
+
+直接替换同名文件即可。`portrait.jpg` 在页面上是 4:5 裁切，当前版本来自原始证件照的抠图与冷调处理。
+
+---
+
+## 设计与技术说明
+
+- **视觉**：深海蓝 / 铜绿 / 暗紫 / 鸢尾 / 青瓷象牙 / 群青冷银六套主题，由 CSS 变量驱动；默认普鲁士蓝 + 香槟金。细颗粒、同心声波环、香槟金细线、中文宋体大标题与 Cormorant Garamond 英文衬线。
+- **Logo**：定制的 **WJ 连笔 + 声波圆环 + 菱形**；favicon、App 图标与 OG 分享图同源。
+- **字体**：Cormorant Garamond、Manrope、Noto Serif SC（思源宋体），均为 SIL OFL，授权文件在 `assets/fonts/`。中文字体为了加载速度只保留了当前页面用到的字（约 285 KB）；以后新增的字如果不在子集里会自动回退到系统宋体，不会出现乱码；需要完全统一时可让助手重新生成字库子集。
+- **播放器**：使用单个 `HTMLAudioElement`；切歌保留队列；`prefers-reduced-motion` 会关闭装饰动效；Media Session 在支持的浏览器里显示系统媒体控制。
+- **无障碍**：键盘可达、跳转链接、对话框原生焦点管理、可读的 `aria-label`；已用 axe-core 做过一轮审计并修复了对比度问题。
+- **筛选 / 搜索**：搜索同时匹配中英文标题、描述、标签与文件格式，但不会因为类别名把整组作品都匹配出来；类别由筛选按钮控制。
+- **语言**：默认跟随浏览器语言（中文浏览器为中文，其余为英文），手动切换后写入 `localStorage`。
+- **主题**：主题选择写入 `localStorage`；刷新不闪烁。
+- **无第三方请求**：没有外链字体、CDN 或分析脚本；只有点击后跳转到网易云音乐。
+
+---
+
+## 检查命令
+
+```bash
+node tools/check-site.mjs
+```
+
+会检查：
+
+- 作品 ID、文件、海报、分类、标签、时长、波形数据
+- 中英文文案 key 是否一一对应
+- 页面中引用的本地文件是否存在
+- HTML 是否有重复 id
+- 是否有接近 GitHub 单文件限制的大文件
+- 是否有内容完全相同的重复作品文件
+- 社交媒体 / 联系邮箱等提醒
+
+当前检查结果：
+
+- 35 件作品：30 音频 / 5 影像
+- 中英文各 148 条界面文案
+- 0 个错误
+- 2 个提醒：未填写联系邮箱；`bfa-cypher.wav` 约 99.9 MiB，接近 GitHub 100 MiB 限制
+
+---
+
+## 还需要你补充的信息
+
+1. **联系邮箱**：当前简历与素材里没有提供。填到 `assets/js/content.js` 的 `SITE.links.email` 后，联系区会自动出现「发邮件」按钮。留空时只显示网易云音乐与简历下载。
+2. **GitHub 用户名 / 仓库地址**：本地项目已可部署；把仓库地址发来，就可以接上远程并推送。仓库名建议 `wang-junwei-portfolio`。
+3. **《大明劫》最终版**：当前源文件为带「样片」字样的版本。
+4. **更好的个人照片**：当前使用简历证件照；有新的肖像照可以直接换上。
+
+---
+
+## 版权与来源
+
+- 全部音乐、影像、文字与简历内容：© 王俊崴 / Wang Junwei（穆之 MlinzWine）。未经许可请勿转载或商用。
+- 网易云发行封面：来自网易云音乐人「穆之MlinzWine」公开主页（用户本人发行作品）。
+- 字体：Cormorant Garamond（Christian Thalmann）、Manrope（Mikhail Sharanda）、Noto Serif SC（Google / Adobe），SIL Open Font License 1.1；授权文件在 `assets/fonts/`。
+- 头像、简历与作品文件来自用户提供的素材；部分影像经过网页转码，原始文件未被修改。
