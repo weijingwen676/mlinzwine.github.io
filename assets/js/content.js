@@ -5,445 +5,1267 @@
    ========================================================================== */
 
 window.SITE = {
-  links: {
-    netease: "https://music.163.com/#/artist?id=51377137",
-    neteaseAlbums: "https://music.163.com/#/artist?id=51377137",
-    email: "",
+  "links": {
+    "netease": "https://music.163.com/#/artist?id=51377137",
+    "neteaseAlbums": "https://music.163.com/#/artist?id=51377137",
+    "email": "1948418194@qq.com",
+    "wechat": "MlinzWine"
   },
-  cv: "assets/docs/Wang-Junwei-CV-zh.pdf",
-  portrait: "assets/img/portrait.jpg",
-  ogImage: "assets/img/og-cover.jpg",
-
-  palettes: [
+  "cv": "assets/docs/Wang-Junwei-CV-zh.pdf",
+  "portrait": "assets/img/portrait.jpg",
+  "ogImage": "assets/img/og-cover.jpg",
+  "palettes": [
     {
-      id: "prussian",
-      name: { zh: "普鲁士蓝 · 香槟金", en: "Prussian & Champagne" },
-      note: { zh: "深海蓝与香槟金，最接近电影片头的质感。", en: "Deep-sea blue and champagne — the closest thing to a film title card." },
-      swatches: ["#07141d", "#c8a76b", "#62a9b7", "#f2ede2"],
+      "id": "prussian",
+      "name": {
+        "zh": "普鲁士蓝 · 香槟金",
+        "en": "Prussian & Champagne"
+      },
+      "note": {
+        "zh": "深海蓝、香槟金、青蓝。",
+        "en": "Deep navy, champagne and cyan."
+      },
+      "swatches": [
+        "#07141d",
+        "#c8a76b",
+        "#62a9b7",
+        "#f2ede2"
+      ]
     },
     {
-      id: "verdigris",
-      name: { zh: "孔雀青 · 古铜", en: "Verdigris & Copper" },
-      note: { zh: "铜绿与旧铜，像舞台幕布升起前的微光。", en: "Verdigris and aged copper, like the hush before a stage curtain rises." },
-      swatches: ["#061714", "#b98b5e", "#5bb8a5", "#f0ebdd"],
+      "id": "verdigris",
+      "name": {
+        "zh": "孔雀青 · 古铜",
+        "en": "Verdigris & Copper"
+      },
+      "note": {
+        "zh": "墨绿、古铜、孔雀青。",
+        "en": "Deep green, copper and peacock teal."
+      },
+      "swatches": [
+        "#061714",
+        "#b98b5e",
+        "#5bb8a5",
+        "#f0ebdd"
+      ]
     },
     {
-      id: "aubergine",
-      name: { zh: "暗夜紫 · 珠光", en: "Aubergine & Pearl" },
-      note: { zh: "夜景紫与珠光，适合夜晚与耳机。", en: "Night-violet with a pearl sheen — made for headphones after dark." },
-      swatches: ["#100b16", "#c9a6d9", "#8a6db5", "#f2eaf0"],
+      "id": "aubergine",
+      "name": {
+        "zh": "暗夜紫 · 珠光",
+        "en": "Aubergine & Pearl"
+      },
+      "note": {
+        "zh": "暗紫、珠光。",
+        "en": "Aubergine and pearl."
+      },
+      "swatches": [
+        "#100b16",
+        "#c9a6d9",
+        "#8a6db5",
+        "#f2eaf0"
+      ]
     },
     {
-      id: "iris",
-      name: { zh: "鸢尾蓝紫 · 墨夜", en: "Iris & Ink" },
-      note: { zh: "鸢尾蓝紫，沉静但有光。", en: "Iris blue-violet: quiet, but never without light." },
-      swatches: ["#0b0d16", "#b9a7e6", "#7b8aca", "#eeede6"],
+      "id": "iris",
+      "name": {
+        "zh": "鸢尾蓝紫 · 墨夜",
+        "en": "Iris & Ink"
+      },
+      "note": {
+        "zh": "鸢尾蓝紫、墨夜。",
+        "en": "Iris blue-violet and ink."
+      },
+      "swatches": [
+        "#0b0d16",
+        "#b9a7e6",
+        "#7b8aca",
+        "#eeede6"
+      ]
     },
     {
-      id: "celadon",
-      name: { zh: "青瓷 · 象牙", en: "Celadon & Ivory" },
-      note: { zh: "象牙纸感与青瓷绿，适合白天的浏览。", en: "Ivory paper and celadon green for daylight browsing." },
-      swatches: ["#f0eee7", "#225f56", "#9b7a47", "#15241f"],
+      "id": "celadon",
+      "name": {
+        "zh": "青瓷 · 象牙",
+        "en": "Celadon & Ivory"
+      },
+      "note": {
+        "zh": "青瓷、象牙、墨绿。",
+        "en": "Celadon, ivory and ink green."
+      },
+      "swatches": [
+        "#f0eee7",
+        "#225f56",
+        "#9b7a47",
+        "#15241f"
+      ]
     },
     {
-      id: "ultramarine",
-      name: { zh: "群青 · 冷银", en: "Ultramarine & Silver" },
-      note: { zh: "群青与冷银，清醒、现代、克制。", en: "Ultramarine and cool silver: lucid, modern, restrained." },
-      swatches: ["#070b1d", "#c1cbe9", "#8ca3e1", "#f0f0eb"],
-    },
+      "id": "ultramarine",
+      "name": {
+        "zh": "群青 · 冷银",
+        "en": "Ultramarine & Silver"
+      },
+      "note": {
+        "zh": "群青、冷银。",
+        "en": "Ultramarine and cool silver."
+      },
+      "swatches": [
+        "#070b1d",
+        "#c1cbe9",
+        "#8ca3e1",
+        "#f0f0eb"
+      ]
+    }
   ],
-
-  categories: [
-    { id: "all", label: { zh: "全部", en: "All" }, short: { zh: "全部", en: "All" } },
-    { id: "screen", label: { zh: "影视与管弦", en: "Screen & Orchestra" }, short: { zh: "影视 / 管弦", en: "Screen" } },
-    { id: "stage", label: { zh: "舞台与室内乐", en: "Stage & Chamber" }, short: { zh: "舞台 / 室内", en: "Stage" } },
-    { id: "electronic", label: { zh: "电子与实验", en: "Electronic & Experimental" }, short: { zh: "电子 / 实验", en: "Electronic" } },
-    { id: "pop", label: { zh: "流行 · 说唱 · 摇滚", en: "Pop · Rap · Rock" }, short: { zh: "流行 / 说唱", en: "Pop & Rap" } },
-    { id: "ambient", label: { zh: "氛围与声音设计", en: "Ambient & Sound Design" }, short: { zh: "氛围 / 声音设计", en: "Ambient" } },
+  "categories": [
+    {
+      "id": "all",
+      "label": {
+        "zh": "全部",
+        "en": "All"
+      },
+      "short": {
+        "zh": "全部",
+        "en": "All"
+      }
+    },
+    {
+      "id": "screen",
+      "label": {
+        "zh": "影视与管弦",
+        "en": "Screen & Orchestra"
+      },
+      "short": {
+        "zh": "影视 / 管弦",
+        "en": "Screen"
+      }
+    },
+    {
+      "id": "stage",
+      "label": {
+        "zh": "舞台与室内乐",
+        "en": "Stage & Chamber"
+      },
+      "short": {
+        "zh": "舞台 / 室内",
+        "en": "Stage"
+      }
+    },
+    {
+      "id": "electronic",
+      "label": {
+        "zh": "电子与实验",
+        "en": "Electronic & Experimental"
+      },
+      "short": {
+        "zh": "电子 / 实验",
+        "en": "Electronic"
+      }
+    },
+    {
+      "id": "pop",
+      "label": {
+        "zh": "流行 · 说唱 · 摇滚",
+        "en": "Pop · Hip-Hop · Rock"
+      },
+      "short": {
+        "zh": "流行 / 说唱",
+        "en": "Pop & Hip-Hop"
+      }
+    },
+    {
+      "id": "ambient",
+      "label": {
+        "zh": "氛围与声音设计",
+        "en": "Ambient & Sound Design"
+      },
+      "short": {
+        "zh": "氛围 / 声音设计",
+        "en": "Ambient"
+      }
+    }
   ],
-
-  tags: {
-    film: { zh: "影视配乐", en: "Screen Score" },
-    orchestral: { zh: "管弦", en: "Orchestral" },
-    ethnic: { zh: "民族", en: "Folk" },
-    epic: { zh: "史诗", en: "Epic" },
-    suspense: { zh: "悬疑", en: "Suspense" },
-    theatre: { zh: "戏剧", en: "Theatre" },
-    chamber: { zh: "室内乐", en: "Chamber" },
-    piano: { zh: "钢琴", en: "Piano" },
-    light: { zh: "轻音乐", en: "Light Music" },
-    electronic: { zh: "电子", en: "Electronic" },
-    live: { zh: "现场", en: "Live" },
-    "sci-fi": { zh: "科幻", en: "Sci-Fi" },
-    experimental: { zh: "实验", en: "Experimental" },
-    pop: { zh: "流行", en: "Pop" },
-    rap: { zh: "说唱", en: "Rap" },
-    collab: { zh: "合作", en: "Collab" },
-    theme: { zh: "主题曲", en: "Theme" },
-    instrumental: { zh: "伴奏", en: "Instrumental" },
-    rock: { zh: "摇滚", en: "Rock" },
-    ambient: { zh: "氛围", en: "Ambient" },
-    vaporwave: { zh: "蒸汽波", en: "Vaporwave" },
-    aigc: { zh: "AIGC", en: "AIGC" },
-    guzheng: { zh: "古筝", en: "Guzheng" },
-    sounddesign: { zh: "声音设计", en: "Sound Design" },
-    cyberpunk: { zh: "赛博朋克", en: "Cyberpunk" },
+  "tags": {
+    "film": {
+      "zh": "影视配乐",
+      "en": "Screen Score"
+    },
+    "orchestral": {
+      "zh": "管弦",
+      "en": "Orchestral"
+    },
+    "ethnic": {
+      "zh": "民族",
+      "en": "Folk"
+    },
+    "epic": {
+      "zh": "史诗",
+      "en": "Epic"
+    },
+    "suspense": {
+      "zh": "悬疑",
+      "en": "Suspense"
+    },
+    "theatre": {
+      "zh": "戏剧",
+      "en": "Theatre"
+    },
+    "chamber": {
+      "zh": "室内乐",
+      "en": "Chamber"
+    },
+    "piano": {
+      "zh": "钢琴",
+      "en": "Piano"
+    },
+    "light": {
+      "zh": "轻音乐",
+      "en": "Light Music"
+    },
+    "electronic": {
+      "zh": "电子",
+      "en": "Electronic"
+    },
+    "live": {
+      "zh": "现场",
+      "en": "Live"
+    },
+    "sci-fi": {
+      "zh": "科幻",
+      "en": "Sci-Fi"
+    },
+    "experimental": {
+      "zh": "实验",
+      "en": "Experimental"
+    },
+    "pop": {
+      "zh": "流行",
+      "en": "Pop"
+    },
+    "rap": {
+      "zh": "说唱",
+      "en": "Hip-Hop"
+    },
+    "collab": {
+      "zh": "合作",
+      "en": "Collab"
+    },
+    "theme": {
+      "zh": "主题曲",
+      "en": "Theme"
+    },
+    "instrumental": {
+      "zh": "伴奏",
+      "en": "Instrumental"
+    },
+    "rock": {
+      "zh": "摇滚",
+      "en": "Rock"
+    },
+    "ambient": {
+      "zh": "氛围",
+      "en": "Ambient"
+    },
+    "vaporwave": {
+      "zh": "蒸汽波",
+      "en": "Vaporwave"
+    },
+    "aigc": {
+      "zh": "AIGC",
+      "en": "AIGC"
+    },
+    "guzheng": {
+      "zh": "古筝",
+      "en": "Guzheng"
+    },
+    "guofeng": {
+      "zh": "国风",
+      "en": "Guofeng"
+    },
+    "sounddesign": {
+      "zh": "声音设计",
+      "en": "Sound Design"
+    },
+    "cyberpunk": {
+      "zh": "赛博朋克",
+      "en": "Cyberpunk"
+    }
   },
-
-  capabilities: [
+  "capabilities": [
     {
-      num: "01",
-      title: { zh: "作曲与编曲", en: "Composition & Arrangement" },
-      body: {
-        zh: "主题音乐、固定音型、节奏段落、情绪释放与复合结构；从古典、影视配乐到电子、说唱、前卫摇滚、民族与世界音乐。",
-        en: "Themes, ostinatos, rhythmic writing, emotional releases and hybrid forms — across classical, screen, electronic, rap, progressive rock, folk and world music.",
+      "num": "01",
+      "title": {
+        "zh": "作曲与编曲",
+        "en": "Composition & Arrangement"
       },
-      meta: { zh: "钢琴 · 架子鼓九级 · 配器", en: "Piano · Drum Kit Grade 9 · Orchestration" },
+      "body": {
+        "zh": "主题音乐、固定音型、节奏段落、情绪释放与复合结构；覆盖古典、影视配乐、Hip-Hop、国风、电子、前卫摇滚、民族与世界音乐。",
+        "en": "Themes, ostinatos, rhythmic writing, emotional releases and hybrid forms — across classical, screen, Hip-Hop, Guofeng, electronic, progressive rock, folk and world music."
+      },
+      "meta": {
+        "zh": "钢琴 · 架子鼓九级 · 配器",
+        "en": "Piano · Drum Kit Grade 9 · Orchestration"
+      }
     },
     {
-      num: "02",
-      title: { zh: "制作与混音", en: "Production & Mixing" },
-      body: {
-        zh: "熟练使用 Logic、Cubase、Pro Tools 完成 MIDI 编曲、录音与混音，也熟悉打谱与 Wwise 音频中间件。",
-        en: "Logic, Cubase and Pro Tools for MIDI programming, recording and mixing; notation and Wwise audio middleware.",
+      "num": "02",
+      "title": {
+        "zh": "制作与混音",
+        "en": "Production & Mixing"
       },
-      meta: { zh: "Logic · Cubase · Pro Tools · Wwise", en: "Logic · Cubase · Pro Tools · Wwise" },
+      "body": {
+        "zh": "熟练使用 Logic、Cubase、Pro Tools 完成 MIDI 编曲、录音与混音，也熟悉打谱与 Wwise 音频中间件。",
+        "en": "Logic, Cubase and Pro Tools for MIDI programming, recording and mixing; notation and Wwise audio middleware."
+      },
+      "meta": {
+        "zh": "Logic · Cubase · Pro Tools · Wwise",
+        "en": "Logic · Cubase · Pro Tools · Wwise"
+      }
     },
     {
-      num: "03",
-      title: { zh: "声音后期", en: "Sound Post" },
-      body: {
-        zh: "同期录音、对白处理、环境音、音效设计、拟音制作到终混，能够独立完成声音后期全流程。",
-        en: "From production sound and dialogue to ambience, sound design, foley and final mix — a complete post-production workflow.",
+      "num": "03",
+      "title": {
+        "zh": "声音后期",
+        "en": "Sound Post"
       },
-      meta: { zh: "对白 · 环境音 · 拟音 · 终混", en: "Dialogue · Ambience · Foley · Final Mix" },
+      "body": {
+        "zh": "同期录音、对白处理、环境音、音效设计、拟音制作到终混，能够独立完成声音后期全流程。",
+        "en": "From production sound and dialogue to ambience, sound design, foley and final mix — a complete post-production workflow."
+      },
+      "meta": {
+        "zh": "对白 · 环境音 · 拟音 · 终混",
+        "en": "Dialogue · Ambience · Foley · Final Mix"
+      }
     },
     {
-      num: "04",
-      title: { zh: "AI 与音频数据", en: "AI & Audio Data" },
-      body: {
-        zh: "将 ChatGPT、Gemini、Suno、Udio 带入实际项目；具备音视频多模态标注、质检与 SOP 规则撰写经验。",
-        en: "Hands-on with ChatGPT, Gemini, Suno and Udio; multimodal audio-video annotation, QA and SOP design.",
+      "num": "04",
+      "title": {
+        "zh": "AI 与音频数据",
+        "en": "AI & Audio Data"
       },
-      meta: { zh: "Suno · Udio · 标注 · SOP", en: "Suno · Udio · Annotation · SOP" },
-    },
+      "body": {
+        "zh": "熟悉 ChatGPT、Gemini、Suno、Udio 等 AIGC 工具并用于项目；具备音视频多模态数据标注、质检与 SOP 规则撰写经验。",
+        "en": "Uses AIGC tools including ChatGPT, Gemini, Suno and Udio in real projects; experienced in multimodal audio-video annotation, QA and SOP design."
+      },
+      "meta": {
+        "zh": "Suno · Udio · 标注 · SOP",
+        "en": "Suno · Udio · Annotation · SOP"
+      }
+    }
   ],
-
-  recognitions: [
+  "recognitions": [
     {
-      year: "2026",
-      award: { zh: "中国创新影像大赛 · 专业组二等奖", en: "China Innovation Imaging Competition · Second Prize, Professional" },
-      project: { zh: "AI 动画短片《封神补》", en: "AI animation short Fengshen Bu" },
-      mark: { zh: "获奖", en: "Winner" },
+      "year": "2026",
+      "award": {
+        "zh": "中国创新影像大赛 · 专业组二等奖",
+        "en": "China Innovation Imaging Competition · Second Prize, Professional"
+      },
+      "project": {
+        "zh": "AI 动画短片《封神补》",
+        "en": "AI animation short Fengshen Bu"
+      },
+      "mark": {
+        "zh": "获奖",
+        "en": "Winner"
+      }
     },
     {
-      year: "2025",
-      award: { zh: "第 32 届北京国际电影节 · 优秀跨界新媒体舞蹈影像奖", en: "32nd Beijing International Film Festival · Outstanding Cross-Media New Media Dance Film Award" },
-      project: { zh: "AI 短片《太极》", en: "AI short Tai Chi" },
-      mark: { zh: "获奖", en: "Winner" },
+      "year": "2025",
+      "award": {
+        "zh": "第 32 届北京国际电影节 · 优秀跨界新媒体舞蹈影像奖",
+        "en": "32nd Beijing International Film Festival · Outstanding Cross-Media New Media Dance Film Award"
+      },
+      "project": {
+        "zh": "AI 短片《太极》",
+        "en": "AI short Tai Chi"
+      },
+      "mark": {
+        "zh": "获奖",
+        "en": "Winner"
+      }
     },
     {
-      year: "2025",
-      award: { zh: "北京电影学院摄影系 · 先力奖", en: "BFA Department of Cinematography · Xianli Award" },
-      project: { zh: "AI 短片《太极》", en: "AI short Tai Chi" },
-      mark: { zh: "获奖", en: "Winner" },
+      "year": "2025",
+      "award": {
+        "zh": "北京电影学院摄影系 · 先力奖",
+        "en": "BFA Department of Cinematography · Xianli Award"
+      },
+      "project": {
+        "zh": "AI 短片《太极》",
+        "en": "AI short Tai Chi"
+      },
+      "mark": {
+        "zh": "获奖",
+        "en": "Winner"
+      }
     },
     {
-      year: "2026",
-      award: { zh: "金海豚 AI 短片赛道", en: "Golden Dolphin AI Short Film Track" },
-      project: { zh: "AI 动画短片《封神补》", en: "AI animation short Fengshen Bu" },
-      mark: { zh: "入围", en: "Shortlisted" },
+      "year": "2025",
+      "award": {
+        "zh": "中国录音师协会 · 2025 声音设计与作品创新技能大赛",
+        "en": "China Recording Engineers Association · 2025 Sound Design and Works Innovation Skills Competition"
+      },
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "mark": {
+        "zh": "获奖",
+        "en": "Award"
+      }
     },
     {
-      year: "2026",
-      award: { zh: "第 26 届北京电影学院动画学院奖", en: "26th BFA School of Animation Awards" },
-      project: { zh: "AI 动画短片《封神补》", en: "AI animation short Fengshen Bu" },
-      mark: { zh: "入围", en: "Shortlisted" },
+      "year": "2026",
+      "award": {
+        "zh": "金海豚 AI 短片赛道",
+        "en": "Golden Dolphin AI Short Film Track"
+      },
+      "project": {
+        "zh": "AI 动画短片《封神补》",
+        "en": "AI animation short Fengshen Bu"
+      },
+      "mark": {
+        "zh": "入围",
+        "en": "Shortlisted"
+      }
     },
+    {
+      "year": "2026",
+      "award": {
+        "zh": "第 26 届北京电影学院动画学院奖",
+        "en": "26th BFA School of Animation Awards"
+      },
+      "project": {
+        "zh": "AI 动画短片《封神补》",
+        "en": "AI animation short Fengshen Bu"
+      },
+      "mark": {
+        "zh": "入围",
+        "en": "Shortlisted"
+      }
+    }
   ],
-
-  albums: [
-    { id: "377308299", name: "Tide潮汐（520特别企划）", year: "2026", type: "Single" },
-    { id: "368552501", name: "无状态（Never be there）", year: "2026", type: "Single" },
-    { id: "280908182", name: "所以，我还是不太想成为电影配乐的形状", year: "2025", type: "EP" },
-    { id: "260202264", name: "牧影", year: "2025", type: "Album" },
-    { id: "259582262", name: "MING", year: "2025", type: "Album" },
-    { id: "247972133", name: "京韵婉转", year: "2024", type: "Single" },
-    { id: "241141955", name: "半步青云梯", year: "2024", type: "Single" },
-    { id: "154331671", name: "BFFFFFFilm", year: "2022", type: "Single" },
-    { id: "139976160", name: "赛不博朋克2078", year: "2022", type: "EP" },
+  "albums": [
+    {
+      "id": "377308299",
+      "name": "Tide潮汐（520特别企划）",
+      "year": "2026",
+      "type": "Single"
+    },
+    {
+      "id": "368552501",
+      "name": "无状态（Never be there）",
+      "year": "2026",
+      "type": "Single"
+    },
+    {
+      "id": "280908182",
+      "name": "所以，我还是不太想成为电影配乐的形状",
+      "year": "2025",
+      "type": "EP"
+    },
+    {
+      "id": "260202264",
+      "name": "牧影",
+      "year": "2025",
+      "type": "Album"
+    },
+    {
+      "id": "259582262",
+      "name": "MING",
+      "year": "2025",
+      "type": "Album"
+    },
+    {
+      "id": "247972133",
+      "name": "京韵婉转",
+      "year": "2024",
+      "type": "Single"
+    },
+    {
+      "id": "241141955",
+      "name": "半步青云梯",
+      "year": "2024",
+      "type": "Single"
+    },
+    {
+      "id": "154331671",
+      "name": "BFFFFFFilm",
+      "year": "2022",
+      "type": "Single"
+    },
+    {
+      "id": "139976160",
+      "name": "赛不博朋克2078",
+      "year": "2022",
+      "type": "EP"
+    }
   ],
-
-  journey: [
+  "journey": [
     {
-      id: "credits",
-      label: { zh: "创作经历", en: "Selected Credits" },
-      summary: {
-        zh: "为剧情、舞台与 AI 影像写作音乐，也在商业 AI 视频产品里参与音频功能测试。",
-        en: "Scores for narrative, stage and AI-driven film — alongside audio feature testing for a commercial AI video platform.",
+      "id": "credits",
+      "label": {
+        "zh": "项目与作品",
+        "en": "Projects & Works"
       },
-      items: [
+      "summary": {
+        "zh": "影视、舞台、AI 短片与在校项目。",
+        "en": "Screen, stage, AI shorts and in-school projects."
+      },
+      "items": [
         {
-          title: { zh: "AI 动画短片《封神补》", en: "AI Animation Short · Fengshen Bu" },
-          role: { zh: "作曲", en: "Composer" },
-          period: { zh: "2026.07 — 08", en: "Jul — Aug 2026" },
-          points: {
-            zh: [
-              "原创动画剧集先导 PV，负责全片音乐创作与情绪铺陈。",
-              "获 2026 中国创新影像大赛专业组二等奖，入围金海豚 AI 短片赛道及第 26 届北京电影学院动画学院奖。",
-            ],
-            en: [
-              "Composer for the pilot PV of an original animated series, shaping the score and its emotional arc.",
-              "Second Prize (Professional), 2026 China Innovation Imaging Competition; shortlisted for the Golden Dolphin AI Short Film Track and the 26th BFA Animation School Awards.",
-            ],
+          "title": {
+            "zh": "AI 动画短片《封神补》",
+            "en": "AI Animation Short · Fengshen Bu"
           },
-          tag: { zh: "获奖", en: "Award" },
+          "role": {
+            "zh": "作曲",
+            "en": "Composer"
+          },
+          "period": {
+            "zh": "2026.07 — 08",
+            "en": "Jul — Aug 2026"
+          },
+          "points": {
+            "zh": [
+              "原创动画剧集先导 PV：身份神秘的西岐少年姬旦尾随赏金猎人袁洪潜入金霞谷，缠上一名隐姓埋名的落魄屠夫，只为追查天下第一通缉犯、阐教战神杨戬的下落；负责全片音乐创作与情绪铺陈。",
+              "获 2026 中国创新影像大赛专业组二等奖，入围金海豚 AI 短片赛道及第 26 届北京电影学院动画学院奖等。"
+            ],
+            "en": [
+              "Pilot PV for an original animated series: Ji Dan, a mysterious youth from Xiqi, tails bounty hunter Yuan Hong into Jinxia Valley and becomes entangled with a reclusive, down-on-his-luck butcher in pursuit of Yang Jian, the Chan pantheon's god of war and the realm's most wanted man. Scored the full film and shaped its emotional arc.",
+              "Second Prize (Professional), 2026 China Innovation Imaging Competition; shortlisted for the Golden Dolphin AI Short Film Track and the 26th BFA School of Animation Awards, among others."
+            ]
+          },
+          "tag": {
+            "zh": "获奖",
+            "en": "Award"
+          }
         },
         {
-          title: { zh: "北京电影学院毕业联合作业《告别》", en: "BFA Graduation Film · Farewell" },
-          role: { zh: "声音主创", en: "Sound Lead" },
-          period: { zh: "2026.03 — 06", en: "Mar — Jun 2026" },
-          points: {
-            zh: [
-              "独立负责全片音乐创作与设计，针对不同情绪段落做风格化配乐处理。",
-              "影片作为优秀影片在校内正式公映。",
-            ],
-            en: [
-              "Sole composer and sound lead, tailoring the score to each emotional passage.",
-              "Selected as an outstanding film for an official campus premiere.",
-            ],
+          "title": {
+            "zh": "北京电影学院毕业联合作业《告别》",
+            "en": "BFA Graduation Film · Farewell"
           },
-          tag: { zh: "毕联", en: "Graduation Film" },
+          "role": {
+            "zh": "声音主创 / 音乐总监",
+            "en": "Sound Lead / Music Director"
+          },
+          "period": {
+            "zh": "2026.03 — 06",
+            "en": "Mar — Jun 2026"
+          },
+          "points": {
+            "zh": [
+              "独立负责全片音乐创作与设计，针对不同情绪段落做风格化配乐；影片作为优秀影片于校内正式公映，获观众好评等。"
+            ],
+            "en": [
+              "Sole composer and music director: wrote and designed the score, taking a distinct approach for each emotional passage. The film was selected as an outstanding work for an official campus premiere and well received by audiences."
+            ]
+          },
+          "tag": {
+            "zh": "毕联",
+            "en": "Graduation Film"
+          }
         },
         {
-          title: { zh: "话剧《显微镜下的大明丝绢案》", en: "Stage Play · The Silk Case of the Ming Dynasty" },
-          role: { zh: "声音指导", en: "Sound Director" },
-          period: { zh: "2024.07 — 2025.07", en: "Jul 2024 — Jul 2025" },
-          points: {
-            zh: [
-              "全面负责声音设计与作曲，独立创作并完成 20 余首原创音乐。",
-              "剧目在豆瓣等平台获得观众好评，并在北京持续巡演。",
-            ],
-            en: [
-              "Led sound design and composed more than 20 original pieces for the production.",
-              "Well received on Douban and other platforms; toured continuously in Beijing.",
-            ],
+          "title": {
+            "zh": "AI 视频网站 Medeo",
+            "en": "AI Video Platform · Medeo"
           },
-          tag: { zh: "原创配乐", en: "Original Score" },
+          "role": {
+            "zh": "声音部门负责人",
+            "en": "Head of Sound"
+          },
+          "period": {
+            "zh": "2026.01 — 03",
+            "en": "Jan — Mar 2026"
+          },
+          "points": {
+            "zh": [
+              "为 AI 视频生成平台远程制作音乐、对白与音效模板，参与生成效果测试与 bug 反馈等。",
+              "持续跟进 AI 视频生成的音频功能与音乐风格判断，完善模板与测试流程。"
+            ],
+            "en": [
+              "Built remote music, dialogue and sound-effect templates for an AI video platform, tested outputs and reported bugs.",
+              "Tracked the platform's audio features and music-style evaluation, refining templates and test workflows."
+            ]
+          },
+          "tag": {
+            "zh": "产品",
+            "en": "Product"
+          }
         },
         {
-          title: { zh: "AI 短片《太极》", en: "AI Short Film · Tai Chi" },
-          role: { zh: "声音指导", en: "Sound Director" },
-          period: { zh: "2025.01 — 05", en: "Jan — May 2025" },
-          points: {
-            zh: [
-              "为白居易题材的再想象故事完成声音设计与配乐创作。",
-              "获第 32 届北京国际电影节优秀跨界新媒体舞蹈影像奖、北京电影学院摄影系先力奖。",
-            ],
-            en: [
-              "Created the sound design and score for a reimagined story drawn from Bai Juyi.",
-              "Recipient of the Outstanding Cross-Media New Media Dance Film Award at the 32nd Beijing International Film Festival and the BFA Cinematography Xianli Award.",
-            ],
+          "title": {
+            "zh": "AI 短片《太极》",
+            "en": "AI Short Film · Tai Chi"
           },
-          tag: { zh: "获奖", en: "Award" },
+          "role": {
+            "zh": "声音指导",
+            "en": "Sound Director"
+          },
+          "period": {
+            "zh": "2025.01 — 05",
+            "en": "Jan — May 2025"
+          },
+          "points": {
+            "zh": [
+              "为白居易题材的改编故事完成声音设计与配乐创作。",
+              "获第 32 届北京国际电影节优秀跨界新媒体舞蹈影像奖、北京电影学院摄影系先力奖等。"
+            ],
+            "en": [
+              "Created sound design and music for a reimagined story drawn from Bai Juyi.",
+              "Received the Outstanding Cross-Media New Media Dance Film Award at the 32nd Beijing International Film Festival and the BFA Cinematography Xianli Award, among others."
+            ]
+          },
+          "tag": {
+            "zh": "获奖",
+            "en": "Award"
+          }
         },
         {
-          title: { zh: "AI 视频网站 Medeo", en: "AI Video Platform · Medeo" },
-          role: { zh: "音频功能开发与测试负责人", en: "Audio Feature Development & Testing Lead" },
-          period: { zh: "2026.01 — 03", en: "Jan — Mar 2026" },
-          points: {
-            zh: [
-              "为 AI 视频生成平台远程制作音乐、对白与音效模板，并参与生成效果测试与 bug 反馈。",
-            ],
-            en: [
-              "Built remote music, dialogue and SFX templates for an AI video generation platform, then tested outputs and reported bugs.",
-            ],
+          "title": {
+            "zh": "话剧《显微镜下的大明丝绢案》",
+            "en": "Stage Play · The Silk Case of the Ming Dynasty"
           },
-          tag: { zh: "产品", en: "Product" },
+          "role": {
+            "zh": "声音指导",
+            "en": "Sound Director"
+          },
+          "period": {
+            "zh": "2024.07 — 2025.07",
+            "en": "Jul 2024 — Jul 2025"
+          },
+          "points": {
+            "zh": [
+              "全面负责声音设计与作曲，独立创作并完成 20 余首原创音乐，以声音强化戏剧氛围与人物塑造。",
+              "剧目在豆瓣等平台获观众好评，并在北京持续巡演等。"
+            ],
+            "en": [
+              "Led sound design and composed more than 20 original pieces for the production, using sound to deepen atmosphere and character.",
+              "Well received on Douban and other platforms; continued to tour in Beijing."
+            ]
+          },
+          "tag": {
+            "zh": "原创配乐",
+            "en": "Original Score"
+          }
         },
-      ],
+        {
+          "title": {
+            "zh": "在校项目 · 音乐指导 / 声音指导",
+            "en": "BFA Projects · Music & Sound Supervision"
+          },
+          "role": {
+            "zh": "音乐指导 / 声音指导",
+            "en": "Music Supervisor / Sound Supervisor"
+          },
+          "period": {
+            "zh": "2022.09 — 至今",
+            "en": "Sep 2022 — present"
+          },
+          "points": {
+            "zh": [
+              "为数十部毕业联合作业、毕业设计、学生短片及商业片担任音乐指导或声音指导，负责配乐与声音后期等。"
+            ],
+            "en": [
+              "Music and sound supervision for dozens of graduation films, graduation projects, student shorts and commercial films, covering scoring and post-production."
+            ]
+          },
+          "tag": {
+            "zh": "长期",
+            "en": "Ongoing"
+          }
+        }
+      ]
     },
     {
-      id: "industry",
-      label: { zh: "行业经历", en: "Industry" },
-      summary: {
-        zh: "在 AIGC 与内容平台做音频评测、标注与质量把关。",
-        en: "Audio evaluation, annotation and quality assurance across AI and content platforms.",
+      "id": "industry",
+      "label": {
+        "zh": "工作与实习",
+        "en": "Work & Internships"
       },
-      items: [
+      "summary": {
+        "zh": "AI 数据、音频审核、内容运营与录音 / 音效实习。",
+        "en": "AI data, audio review, content operations and studio internships."
+      },
+      "items": [
         {
-          title: { zh: "北京生数科技股份有限公司", en: "Beijing Shengshu Technology" },
-          role: { zh: "AI 评测专员", en: "AI Evaluation Specialist" },
-          period: { zh: "2026.10 — 11", en: "Oct — Nov 2026" },
-          points: {
-            zh: [
-              "负责标注项目 SOP 的评测与规则撰写，梳理标注口径、边界案例与验收标准。",
-              "承担质检与抽检，按 SOP 定位歧义、错标问题并推动返修闭环。",
-            ],
-            en: [
-              "Evaluated annotation SOPs and wrote rules, calibrating definitions, edge cases and acceptance criteria.",
-              "Ran QA sampling, traced ambiguity and mislabels, and drove repair loops to closure.",
-            ],
+          "title": {
+            "zh": "北京生数科技股份有限公司",
+            "en": "Beijing Shengshu Technology"
           },
-          tag: { zh: "AI 评测", en: "AI Evaluation" },
+          "role": {
+            "zh": "AI 评测专员",
+            "en": "AI Evaluation Specialist"
+          },
+          "period": {
+            "zh": "2026.10 — 11",
+            "en": "Oct — Nov 2026"
+          },
+          "points": {
+            "zh": [
+              "负责标注项目 SOP 的评测与规则撰写，梳理标注口径、边界案例与验收标准，提升规则可执行性与标注一致性。",
+              "负责本地质检与抽检，按 SOP 核查标注结果，定位歧义、错标等问题并推动返修闭环。",
+              "承担部分一线标注执行，验证 SOP 落地效果，收集执行反馈并协助迭代规则。",
+              "输出质检记录与问题清单，与项目、标注等团队沟通对齐，保障交付质量与进度等。",
+              "项目稳步推进，团队标注准确率保持较高水平等。"
+            ],
+            "en": [
+              "Evaluated annotation SOPs and wrote rules, clarifying labeling definitions, edge cases and acceptance criteria to improve consistency.",
+              "Ran local QA and sampling, checked annotation results against the SOP, traced ambiguity and mislabels, and drove repair loops to closure.",
+              "Took on frontline annotation work to validate the SOP, collected feedback and helped iterate the rules.",
+              "Produced QA records and issue lists, aligned with project and annotation teams, and safeguarded delivery quality and schedule, among other responsibilities.",
+              "The project progressed steadily, with the team's annotation accuracy remaining high."
+            ]
+          },
+          "tag": {
+            "zh": "AI 评测",
+            "en": "AI Evaluation"
+          }
         },
         {
-          title: { zh: "北京快手科技有限公司", en: "Kuaishou Technology" },
-          role: { zh: "音频美学专员（影视审核方向）", en: "Audio Aesthetics Specialist (Film & TV Review)" },
-          period: { zh: "2026.07 — 09", en: "Jul — Sep 2026" },
-          points: {
-            zh: [
-              "面向 AI 大模型训练，筛选音频细节与音画同步达标的精品视频。",
-              "依据 MOS 多维度细节打分标准评估听觉细节，形成可复用的判断口径。",
-            ],
-            en: [
-              "Curated premium video for AI training where audio detail and audio-visual sync met strict standards.",
-              "Assessed auditory detail against a multi-dimensional MOS rubric and turned it into reusable criteria.",
-            ],
+          "title": {
+            "zh": "北京快手科技有限公司",
+            "en": "Kuaishou Technology"
           },
-          tag: { zh: "大模型数据", en: "Model Data" },
+          "role": {
+            "zh": "音频美学专员（影视审核方向）",
+            "en": "Audio Aesthetics Specialist (Film & TV Review)"
+          },
+          "period": {
+            "zh": "2026.07 — 09",
+            "en": "Jul — Sep 2026"
+          },
+          "points": {
+            "zh": [
+              "面向 AI 大模型训练，筛选音频细节质量与音画同步达到高标准的精品视频，负责标注与审核环节。",
+              "依据 MOS 多维度细节打分标准评估听觉细节，形成可复用的判断口径，支撑训练数据质量等。"
+            ],
+            "en": [
+              "Curated premium video for AI model training where audio detail and audio-visual sync met high standards, handling annotation and review.",
+              "Assessed auditory detail against a multi-dimensional MOS rubric and turned it into reusable criteria to support training-data quality, among other tasks."
+            ]
+          },
+          "tag": {
+            "zh": "大模型数据",
+            "en": "Model Data"
+          }
         },
         {
-          title: { zh: "腾讯云雀（天津）信息技术有限公司", en: "Tencent Yunque (Tianjin)" },
-          role: { zh: "AI 评测 / 验收 / 标注", en: "AI Evaluation, Acceptance & Annotation" },
-          period: { zh: "2026.03 — 07", en: "Mar — Jul 2026" },
-          points: {
-            zh: [
-              "执行视频、图片、音频与音乐内容的 AI 任务，并参与规则制定与撰写。",
-              "为众包团队提供指导与答疑，对多类型数据做精准评估与打分。",
-            ],
-            en: [
-              "Handled AI tasks across video, image, audio and music, and helped draft the operating rules.",
-              "Guided the crowd team and scored diverse data against project standards.",
-            ],
+          "title": {
+            "zh": "腾讯云雀（天津）信息技术有限公司",
+            "en": "Tencent Yunque (Tianjin) Information Technology"
           },
-          tag: { zh: "质量验收", en: "QA" },
+          "role": {
+            "zh": "AI 评测 / 验收 / 标注",
+            "en": "AI Evaluation, Acceptance & Annotation"
+          },
+          "period": {
+            "zh": "2026.03 — 07",
+            "en": "Mar — Jul 2026"
+          },
+          "points": {
+            "zh": [
+              "负责视频、图片、音频与音乐内容的 AI 任务执行，参与规则制定与撰写，为众包团队提供指导与答疑。",
+              "对多类型数据做精准评估与打分，保障数据质量符合项目标准。",
+              "学习并应用机器学习基本原理，参与数据分析与模型训练相关工作等。"
+            ],
+            "en": [
+              "Handled AI tasks across video, image, audio and music, contributed to rule-making, and provided guidance and Q&A for the crowd team.",
+              "Evaluated and scored diverse data to meet project quality standards.",
+              "Studied core machine-learning concepts and supported data analysis and model-training work, among other tasks."
+            ]
+          },
+          "tag": {
+            "zh": "质量验收",
+            "en": "QA"
+          }
         },
         {
-          title: { zh: "开通金融信息服务（北京）有限公司", en: "Kaitong Financial Information Service" },
-          role: { zh: "内容运营", en: "Content Operations" },
-          period: { zh: "2026.02 — 03", en: "Feb — Mar 2026" },
-          points: {
-            zh: [
-              "维护视频内容生产链，每日按量产出 AI 音乐与歌声。",
-              "调研 openclaw、Qclaw、阿里云等工具并落地，提升生产效率。",
-            ],
-            en: [
-              "Kept the video content pipeline running and produced AI music and vocals to daily targets.",
-              "Researched tools including openclaw, Qclaw and Alibaba Cloud, then put them to work to lift output.",
-            ],
+          "title": {
+            "zh": "开通金融信息服务（北京）有限公司",
+            "en": "Kaitong Financial Information Service (Beijing)"
           },
-          tag: { zh: "内容生产", en: "Content" },
+          "role": {
+            "zh": "内容运营",
+            "en": "Content Operations"
+          },
+          "period": {
+            "zh": "2026.02 — 03",
+            "en": "Feb — Mar 2026"
+          },
+          "points": {
+            "zh": [
+              "维护视频内容生产链，参与视频发布与运营工作。",
+              "生成与调整 AI 音乐与歌声，每日按量完成并保证质量。",
+              "调研 openclaw、Qclaw、阿里云等应用并落地，显著提升视频生产效率等。"
+            ],
+            "en": [
+              "Maintained the video content production pipeline and supported publishing and operations.",
+              "Produced and refined AI music and vocals to daily targets while maintaining quality.",
+              "Researched and implemented tools including openclaw, Qclaw and Alibaba Cloud, significantly improving production efficiency."
+            ]
+          },
+          "tag": {
+            "zh": "内容生产",
+            "en": "Content"
+          }
         },
         {
-          title: { zh: "传神语联网 · 北京晴数智慧", en: "Transn · Beijing Qingshu Zhihui" },
-          role: { zh: "其他实习", en: "Additional Internships" },
-          period: { zh: "2025.08 — 12", en: "Aug — Dec 2025" },
-          points: {
-            zh: [
-              "传神语联网（机器学习）：AI 音视频信息标注、检测与评价。",
-              "北京晴数智慧（录音 / 音效）：语音采集接待、内容培训与音频处理，获团队领导表彰。",
-            ],
-            en: [
-              "Transn (machine learning): annotation, detection and evaluation of AI audio-video data.",
-              "Qingshu Zhihui (recording / sound): voice-collection reception, training and audio processing; recognised by team leads.",
-            ],
+          "title": {
+            "zh": "传神语联网网络科技股份有限公司",
+            "en": "Transn Internet Technology"
           },
-          tag: { zh: "实习", en: "Internship" },
+          "role": {
+            "zh": "机器学习 · AI 音视频标注",
+            "en": "Machine Learning · AI Audio-Visual Annotation"
+          },
+          "period": {
+            "zh": "2025.11 — 12",
+            "en": "Nov — Dec 2025"
+          },
+          "points": {
+            "zh": [
+              "负责 AI 音视频信息的标注、检测与评价，支撑模型训练数据准备。",
+              "熟悉音频标注规范与完整流程链，独立完成高质量标注任务，提升数据处理效率等。"
+            ],
+            "en": [
+              "Annotated, inspected and evaluated AI audio-visual data to support model training.",
+              "Became fluent in audio annotation standards and the full workflow; delivered high-quality annotation independently and improved data-processing efficiency."
+            ]
+          },
+          "tag": {
+            "zh": "实习",
+            "en": "Internship"
+          }
         },
-      ],
+        {
+          "title": {
+            "zh": "北京晴数智慧科技有限公司",
+            "en": "Beijing Qingshu Zhihui Technology"
+          },
+          "role": {
+            "zh": "录音 / 音效",
+            "en": "Recording / Sound"
+          },
+          "period": {
+            "zh": "2025.08 — 10",
+            "en": "Aug — Oct 2025"
+          },
+          "points": {
+            "zh": [
+              "负责每日语音采集接待，向参与者说明采集内容并进行培训与监听，处理完成的音频。",
+              "工作严谨细致，获团队领导表彰等。"
+            ],
+            "en": [
+              "Handled daily voice-collection reception: briefed and trained participants, monitored sessions and processed recorded audio.",
+              "Worked with care and precision, earning recognition from team leads, among other contributions."
+            ]
+          },
+          "tag": {
+            "zh": "录音",
+            "en": "Recording"
+          }
+        },
+        {
+          "title": {
+            "zh": "ISFVF 国际学生影展",
+            "en": "ISFVF International Student Film Festival"
+          },
+          "role": {
+            "zh": "录音 / 音效（志愿者）",
+            "en": "Recording / Sound (Volunteer)"
+          },
+          "period": {
+            "zh": "2023.08 — 11",
+            "en": "Aug — Nov 2023"
+          },
+          "points": {
+            "zh": [
+              "以志愿者身份参与影展，负责主题歌曲制作与现场音响控制。",
+              "独立作曲、编曲并策划主题歌曲演出，在校内获得一致好评等。"
+            ],
+            "en": [
+              "Volunteered at the festival, producing the theme song and running live sound.",
+              "Independently composed, arranged and staged the theme song, which was well received on campus."
+            ]
+          },
+          "tag": {
+            "zh": "志愿者",
+            "en": "Volunteer"
+          }
+        },
+        {
+          "title": {
+            "zh": "小马出山（北京）网络科技有限公司",
+            "en": "Xiaoma Chushan (Beijing) Network Technology"
+          },
+          "role": {
+            "zh": "文案编辑",
+            "en": "Copy Editor"
+          },
+          "period": {
+            "zh": "2023.08 — 09",
+            "en": "Aug — Sep 2023"
+          },
+          "points": {
+            "zh": [
+              "撰写课程剧情部分的剧本。",
+              "设计课程中的音乐知识普及与讲解流程，选取合适的音乐作为讲解内容。",
+              "课程成品质量精良等。"
+            ],
+            "en": [
+              "Wrote narrative script sections for the course.",
+              "Designed music-knowledge modules and lecture flows, selecting suitable music for each lesson.",
+              "The finished course materials were well produced."
+            ]
+          },
+          "tag": {
+            "zh": "文案",
+            "en": "Copywriting"
+          }
+        }
+      ]
     },
     {
-      id: "education",
-      label: { zh: "教育背景", en: "Education" },
-      summary: {
-        zh: "北京电影学院影视配乐方向，加上商业长片配乐工作流的行业进修。",
-        en: "Film-scoring studies at BFA, extended by a commercial feature-film mentorship.",
+      "id": "education",
+      "label": {
+        "zh": "教育背景",
+        "en": "Education"
       },
-      items: [
+      "summary": {
+        "zh": "北京电影学院本科，配乐与录音方向的行业进修与大师课。",
+        "en": "BA at Beijing Film Academy, extended by film-scoring mentorship and recording masterclasses."
+      },
+      "items": [
         {
-          title: { zh: "北京电影学院", en: "Beijing Film Academy" },
-          role: { zh: "作曲与作曲技术理论（影视配乐方向）· 本科", en: "Composition & Composition Theory — Film & TV Scoring · BA" },
-          period: { zh: "2022 — 2026", en: "2022 — 2026" },
-          points: {
-            zh: [
-              "主修课程：电影音乐创作、歌曲写作、和声曲式、配器、复调、MIDI 制作、传统作曲、视听语言等。",
-            ],
-            en: [
-              "Core coursework: film music composition, songwriting, harmony and form, orchestration, counterpoint, MIDI production, traditional composition and audiovisual language.",
-            ],
+          "title": {
+            "zh": "北京电影学院",
+            "en": "Beijing Film Academy"
           },
-          tag: { zh: "本科", en: "BA" },
+          "role": {
+            "zh": "作曲与作曲技术理论（影视配乐方向）· 本科",
+            "en": "Composition & Composition Theory — Film & TV Scoring · BA"
+          },
+          "period": {
+            "zh": "2022 — 2026",
+            "en": "2022 — 2026"
+          },
+          "points": {
+            "zh": [
+              "主修课程：电影音乐基础、电影音乐创作、歌曲写作、和声曲式、配器、复调、MIDI 制作、传统作曲、作曲、视听语言等。"
+            ],
+            "en": [
+              "Core coursework: film music fundamentals, film music composition, songwriting, harmony and form, orchestration, counterpoint, MIDI production, traditional composition, composition and audiovisual language."
+            ]
+          },
+          "tag": {
+            "zh": "本科",
+            "en": "BA"
+          }
         },
         {
-          title: { zh: "觉醒时间音乐工作室 · 作曲家栾慧", en: "Awakening Time Music Studio · Composer Luan Hui" },
-          role: { zh: "电影配乐进修", en: "Film Scoring Mentorship" },
-          period: { zh: "为期 3 个月", en: "3 months" },
-          points: {
-            zh: [
-              "跟进院线电影配乐全流程：剧本与粗剪沟通、主题动机设计、配器与 Mock-up 预听、录音与终混交付。",
-              "以《雄狮少年》等商业长片为案例，学习主题发展、配器层次、音色设计及模板化编曲。",
-            ],
-            en: [
-              "Followed the full feature-film workflow: script and rough-cut notes, theme development, orchestration, mock-ups, recording and final delivery.",
-              "Studied theme transformation, orchestration layers, sound design and template-based arrangement through commercial features such as I Am What I Am.",
-            ],
+          "title": {
+            "zh": "觉醒时间音乐工作室（作曲家栾慧）",
+            "en": "Awakening Time Music Studio (composer Luan Hui)"
           },
-          tag: { zh: "行业进修", en: "Mentorship" },
+          "role": {
+            "zh": "电影配乐进修",
+            "en": "Film Scoring Mentorship"
+          },
+          "period": {
+            "zh": "为期 3 个月",
+            "en": "3 months"
+          },
+          "points": {
+            "zh": [
+              "跟进院线电影配乐全流程：剧本与粗剪沟通、主题动机设计、配器与 Mock-up 预听、录音与终混交付，系统掌握商业长片配乐的工作链路与行业实况。",
+              "以《雄狮少年》等商业长片为案例，学习主题动机的发展与变形、配器层次、音色设计及模板化编曲；并厘清导演意图转译、情绪曲线对齐、音乐为对白与音效让位的行业要求等。"
+            ],
+            "en": [
+              "Followed the full workflow for theatrical film scoring: script and rough-cut notes, theme design, orchestration, mock-up previews, recording and final delivery; gained a systematic view of the commercial feature pipeline and industry practice.",
+              "Studied theme development and variation, orchestration layers, sound design and template-based arranging through features such as I Am What I Am; learned to translate directorial intent, align emotional arcs and leave room for dialogue and sound effects."
+            ]
+          },
+          "tag": {
+            "zh": "行业进修",
+            "en": "Mentorship"
+          }
         },
         {
-          title: { zh: "声音学院 · 讲座与大师课", en: "School of Sound · Lectures & Masterclasses" },
-          role: { zh: "配乐与录音方向", en: "Scoring & Recording" },
-          period: { zh: "2022 — 2026", en: "2022 — 2026" },
-          points: {
-            zh: [
-              "影视配乐线：西蒙·弗兰格伦、郭好为、彭飞、吕亮等大师课；郝键、杨宣华、刘捷等专家讲堂。",
-              "沉浸式录音线：声动论坛（AES 北京分会合作）——Morten Lindberg、Justin Gray、Thomas Lund、李大康、李小沛，覆盖 2L Cube 拾音与三维声混音。",
-            ],
-            en: [
-              "Scoring: masterclasses with Simon Franglen, Guo Haowei, Peng Fei and Lü Liang; lectures by Hao Jian, Yang Xuanhua and Liu Jie.",
-              "Immersive recording: Sound in Motion Forum with AES Beijing — Morten Lindberg, Justin Gray, Thomas Lund, Li Dakang and Li Xiaopei, covering 2L Cube capture and 3D mixing.",
-            ],
+          "title": {
+            "zh": "声音学院 · 讲座与大师课",
+            "en": "School of Sound · Lectures & Masterclasses"
           },
-          tag: { zh: "学术活动", en: "Academy" },
+          "role": {
+            "zh": "配乐与录音方向",
+            "en": "Scoring & Recording"
+          },
+          "period": {
+            "zh": "2022 — 2026",
+            "en": "2022 — 2026"
+          },
+          "points": {
+            "zh": [
+              "影视配乐线：西蒙·弗兰格伦（《阿凡达》系列，格莱美年度唱片）、郭好为（《白蛇：缘起》《新神榜》）、彭飞（金鸡奖最佳音乐）、吕亮等大师课与专题分享；校内郝键、杨宣华、刘捷的专家讲堂与电影音乐赏析。",
+              "沉浸式录音线：声动论坛（与 AES 北京分会合作）——Morten Lindberg（2L 创始人）、Justin Gray（《IMMERSED》）、Thomas Lund（Genelec）、李大康、李小沛等，覆盖 2L Cube 拾音与三维声混音等。"
+            ],
+            "en": [
+              "Film-scoring track: masterclasses and talks with Simon Franglen (Avatar series; Grammy Record of the Year), Guo Haowei (White Snake; New Gods), Peng Fei (Golden Rooster Award for Best Music), Lü Liang and others, plus lectures and film-music listening sessions by Hao Jian, Yang Xuanhua and Liu Jie at the school.",
+              "Immersive-recording track: Sound in Motion Forum with AES Beijing — Morten Lindberg (founder of 2L), Justin Gray (IMMERSED), Thomas Lund (Genelec), Li Dakang, Li Xiaopei and others, covering 2L Cube capture and 3D sound mixing, among other topics."
+            ]
+          },
+          "tag": {
+            "zh": "学术活动",
+            "en": "Academy"
+          }
         },
-      ],
+        {
+          "title": {
+            "zh": "奖项、证书与语言",
+            "en": "Awards, Certificates & Languages"
+          },
+          "role": {
+            "zh": "专业资格",
+            "en": "Qualifications"
+          },
+          "period": {
+            "zh": "—",
+            "en": "—"
+          },
+          "points": {
+            "zh": [
+              "中国录音师协会 2025 声音设计与作品创新技能大赛 获奖。",
+              "中国音乐学院架子鼓九级证书；中央音乐学院、中国音乐学院考级。",
+              "大学英语四级（CET-4）；普通话一级乙等；驾驶证 C2。"
+            ],
+            "en": [
+              "Award winner, 2025 Sound Design and Works Innovation Skills Competition, China Recording Engineers Association.",
+              "Grade 9 drum kit certificate, China Conservatory of Music; graded examinations with the Central Conservatory of Music and the China Conservatory of Music.",
+              "CET-4 English; Putonghua (Mandarin) Level 1-B; driver's licence C2."
+            ]
+          },
+          "tag": {
+            "zh": "证书",
+            "en": "Certificates"
+          }
+        }
+      ]
     },
     {
-      id: "community",
-      label: { zh: "校园与社团", en: "Community" },
-      summary: {
-        zh: "发起声音学院创作社，也把经验带回校园。",
-        en: "Founded a creative society at the School of Sound and kept the craft moving through campus.",
+      "id": "community",
+      "label": {
+        "zh": "校园与社团",
+        "en": "Campus & Community"
       },
-      items: [
+      "summary": {
+        "zh": "班级、校电视台、学生会、合唱社与志愿服务。",
+        "en": "Class committee, campus TV, student union, choir and volunteering."
+      },
+      "items": [
         {
-          title: { zh: "新声创作社 · 声音学院", en: "New Voice Society · School of Sound" },
-          role: { zh: "创始人、社长", en: "Founder & President" },
-          period: { zh: "2025.03 — 至今", en: "Mar 2025 — present" },
-          points: {
-            zh: [
-              "主笔公众号“BFA-新声”，为数十部毕联、毕业设计与学生短片担任配乐及声音指导。",
-              "曾任校电视台剪辑、合唱社副社长；担任 IRO 机器人大赛、首都图书馆志愿者。",
-            ],
-            en: [
-              "Lead writer for the BFA New Voice WeChat account; scored and sound-directed dozens of graduation films and student shorts.",
-              "Former campus TV editor and choir vice-president; volunteer at the IRO Robotics Competition and Capital Library.",
-            ],
+          "title": {
+            "zh": "新声创作社 · 声音学院",
+            "en": "New Voice Society · School of Sound"
           },
-          tag: { zh: "创建者", en: "Founder" },
+          "role": {
+            "zh": "创始人、社长",
+            "en": "Founder & President"
+          },
+          "period": {
+            "zh": "2025.03 — 至今",
+            "en": "Mar 2025 — present"
+          },
+          "points": {
+            "zh": [
+              "与同学共同创办新声创作社，核心活动以音乐创作为主，为同学提供音乐制作方面的帮助。",
+              "主笔公众号“BFA-新声”；为数十部毕联、毕业设计及学生短片担任配乐及声音指导等。"
+            ],
+            "en": [
+              "Co-founded the society with classmates; its core activities centre on music creation, and it offers music-production support to students.",
+              "Lead writer for the BFA New Voice WeChat account; scored and sound-supervised dozens of graduation films, graduation projects and student shorts, among other work."
+            ]
+          },
+          "tag": {
+            "zh": "创始人",
+            "en": "Founder"
+          }
         },
-      ],
-    },
-  ],
+        {
+          "title": {
+            "zh": "北京电影学院大学生电视台",
+            "en": "BFA Student Television Station"
+          },
+          "role": {
+            "zh": "剪辑部核心成员 / 剪辑师（兼声音部）",
+            "en": "Core Member, Editing Department / Editor (also Sound Department)"
+          },
+          "period": {
+            "zh": "2022.10 — 2024.09",
+            "en": "Oct 2022 — Sep 2024"
+          },
+          "points": {
+            "zh": [
+              "剪辑部核心成员，并参与声音部工作。",
+              "负责学校电视台多个公众号宣传视频的剪辑。",
+              "参与多场影片放映活动的相关工作等。"
+            ],
+            "en": [
+              "Core member of the editing department, also working with the sound department.",
+              "Edited promotional videos for several of the station's WeChat accounts.",
+              "Supported several film screenings and related events, among other work."
+            ]
+          },
+          "tag": {
+            "zh": "校电视台",
+            "en": "Campus TV"
+          }
+        },
+        {
+          "title": {
+            "zh": "本班班长",
+            "en": "Class Monitor"
+          },
+          "role": {
+            "zh": "班级工作",
+            "en": "Class Committee"
+          },
+          "period": {
+            "zh": "本科期间",
+            "en": "Undergraduate years"
+          },
+          "points": {
+            "zh": [
+              "本科期间担任本班班长，参与班级事务、校级活动与比赛等。"
+            ],
+            "en": [
+              "Served as class monitor during undergraduate studies and took part in class duties, school events and competitions."
+            ]
+          },
+          "tag": {
+            "zh": "班级",
+            "en": "Class"
+          }
+        },
+        {
+          "title": {
+            "zh": "悦耳心钢琴合唱社",
+            "en": "Yue'erxin Piano Choir"
+          },
+          "role": {
+            "zh": "副社长",
+            "en": "Vice President"
+          },
+          "period": {
+            "zh": "2023.05 — 2024.07",
+            "en": "May 2023 — Jul 2024"
+          },
+          "points": {
+            "zh": [
+              "参与策划、组织多次社团活动，聚集有共同音乐兴趣的同学。",
+              "曾与乐华娱乐 NAME 组合同台演出等。"
+            ],
+            "en": [
+              "Helped plan and run multiple choir events, bringing together students with shared musical interests.",
+              "Performed on the same stage as Yuehua Entertainment's NAME."
+            ]
+          },
+          "tag": {
+            "zh": "合唱社",
+            "en": "Choir"
+          }
+        },
+        {
+          "title": {
+            "zh": "系学生会文艺部",
+            "en": "Department Student Union · Arts & Culture"
+          },
+          "role": {
+            "zh": "干事",
+            "en": "Member"
+          },
+          "period": {
+            "zh": "本科期间",
+            "en": "Undergraduate years"
+          },
+          "points": {
+            "zh": [
+              "参与系内文艺活动的组织与执行等。"
+            ],
+            "en": [
+              "Supported the organisation and delivery of department arts events."
+            ]
+          },
+          "tag": {
+            "zh": "学生会",
+            "en": "Student Union"
+          }
+        },
+        {
+          "title": {
+            "zh": "IRO 机器人大赛",
+            "en": "IRO Robotics Competition"
+          },
+          "role": {
+            "zh": "志愿者",
+            "en": "Volunteer"
+          },
+          "period": {
+            "zh": "2024.08",
+            "en": "Aug 2024"
+          },
+          "points": {
+            "zh": [
+              "为参赛选手引路，协助颁奖与现场工作等。"
+            ],
+            "en": [
+              "Guided contestants and assisted with awards and on-site operations."
+            ]
+          },
+          "tag": {
+            "zh": "志愿服务",
+            "en": "Volunteering"
+          }
+        },
+        {
+          "title": {
+            "zh": "首都图书馆大学生志愿者",
+            "en": "Capital Library Student Volunteer"
+          },
+          "role": {
+            "zh": "志愿者",
+            "en": "Volunteer"
+          },
+          "period": {
+            "zh": "2023.09",
+            "en": "Sep 2023"
+          },
+          "points": {
+            "zh": [
+              "参与有声书制作与录入，并作为巡馆引导志愿者帮助读者借阅、参与活动等。"
+            ],
+            "en": [
+              "Produced and entered audiobook content, and served as a floor guide for readers and events."
+            ]
+          },
+          "tag": {
+            "zh": "志愿服务",
+            "en": "Volunteering"
+          }
+        }
+      ]
+    }
+  ]
 };
 
 window.I18N = {
-  zh: {
+  "zh": {
     "meta.title": "王俊崴 Wang Junwei — 作曲 / 影视配乐 / 声音设计",
-    "meta.description": "王俊崴（穆之 MlinzWine）作品集：影视配乐、管弦、舞台、电子、流行与 AIGC 声音设计作品，可按风格筛选试听。",
+    "meta.description": "王俊崴（穆之 MlinzWine）作品集：影视配乐、管弦、舞台、流行、Hip-Hop、国风、电子与 AIGC 声音设计。35 件作品可按风格筛选试听。",
     "meta.ogTitle": "王俊崴 Wang Junwei — 作品集",
-    "meta.ogDescription": "以声入画。电影配乐、舞台音乐、流行与 AIGC 声音设计，一次听完。",
+    "meta.ogDescription": "作曲 / 影视配乐 / 声音设计。35 件作品，9 张网易云发行。",
     "brand.name": "王俊崴",
     "brand.sub": "WANG JUNWEI",
     "a11y.skip": "跳到作品",
@@ -465,33 +1287,26 @@ window.I18N = {
     "menu.journey": "履历",
     "menu.releases": "发行",
     "menu.contact": "联系",
-    "loader.label": "SELECTED WORKS",
+    "loader.label": "王俊崴",
     "loader.year": "2026",
     "hero.eyebrow": "作曲 · 影视配乐 · 声音设计",
-    "hero.title1": "以声",
-    "hero.title2": "入画",
-    "hero.motto": "SOUND, MADE VISIBLE.",
-    "hero.intro": "2026 年毕业于北京电影学院作曲与作曲技术理论（影视配乐方向）。在电影、舞台、流行与电子之间工作，也把声音设计与 AIGC 音频带入项目。",
-    "hero.cta.listen": "进入聆听室",
+    "hero.title1": "王俊崴",
+    "hero.title2": "WANG JUNWEI",
+    "hero.intro": "北京电影学院 2026 届影视配乐方向本科。作曲、声音设计与音乐制作。",
+    "hero.cta.listen": "浏览作品",
     "hero.cta.netease": "网易云音乐",
     "hero.feature.label": "毕业作品 · 原创电影配乐",
     "hero.feature.watch": "观看影片",
     "hero.feature.year": "FEATURED SCORE · 2026",
-    "hero.scroll": "向下聆听",
+    "hero.scroll": "向下",
     "hero.stats.works": "件作品",
     "hero.stats.films": "部影像作品",
     "hero.stats.releases": "张网易云发行",
     "hero.location": "北京 · 中国",
     "hero.school": "北京电影学院 · 2026",
-    "ticker.0": "电影配乐",
-    "ticker.1": "管弦写作",
-    "ticker.2": "舞台声音",
-    "ticker.3": "电子音乐",
-    "ticker.4": "流行与说唱",
-    "ticker.5": "AIGC 声音设计",
-    "works.label": "01 — 聆听室",
-    "works.title": "聆听室",
-    "works.lead": "从电影配乐到流行、电子与 AIGC 声音设计。先选一个风格，再按下播放。带影像的作品会以影院模式打开。",
+    "works.label": "01",
+    "works.title": "作品",
+    "works.lead": "35 件作品。按风格筛选，点击封面播放或观看。",
     "works.filterLabel": "按风格筛选",
     "works.searchLabel": "搜索作品",
     "works.search": "搜索作品、风格或关键词",
@@ -506,7 +1321,6 @@ window.I18N = {
     "works.emptyTitle": "没有找到作品",
     "works.emptyText": "换一个风格，或者清除搜索词再试一次。",
     "works.emptyAction": "查看全部作品",
-    "works.formatLossless": "WAV 无损",
     "player.label": "音频播放器",
     "player.nowPlaying": "正在播放",
     "player.prev": "上一首",
@@ -523,13 +1337,10 @@ window.I18N = {
     "player.audioError": "这段音频暂时无法播放，请稍后再试。",
     "video.nowShowing": "正在放映",
     "video.close": "关闭影片",
-    "video.watch": "观看",
     "video.duration": "时长",
-    "about.label": "02 — 关于",
-    "about.title1": "在画面之外，",
-    "about.title2": "为情绪作曲。",
-    "about.lead": "北京电影学院 2026 届作曲与作曲技术理论（影视配乐方向）本科毕业生。能独立完成从作曲编曲、声音设计到后期混录的全流程。",
-    "about.body": "累计为数十部毕业联合作业、话剧、AI 短片与商业项目担任作曲及声音指导。作品曾获中国创新影像大赛专业组二等奖、北京国际电影节优秀跨界新媒体舞蹈影像奖等。",
+    "about.label": "02",
+    "about.lead": "北京电影学院 2026 届作曲与作曲技术理论（影视配乐方向）本科。能独立完成从作曲编曲、声音设计到后期混录的全流程，也参与美术、执行导演与剪辑等环节。",
+    "about.body": "累计为数十部毕业联合作业、话剧、AI 短片与商业项目担任作曲及声音指导。作品获中国创新影像大赛专业组二等奖、北京国际电影节优秀跨界新媒体舞蹈影像奖等。",
     "about.portraitAlt": "王俊崴肖像",
     "about.aliasLabel": "网易云音乐人",
     "about.aliasName": "穆之 MlinzWine",
@@ -541,24 +1352,20 @@ window.I18N = {
     "about.fact.alias": "别名",
     "about.fact.aliasValue": "穆之 MlinzWine",
     "about.fact.focus": "创作重心",
-    "about.fact.focusValue": "电影 · 舞台 · 流行 · 电子",
-    "practice.label": "创作与制作",
-    "practice.title": "作曲、制作与声音后期，在同一张桌上完成。",
-    "practice.lead": "从第一个动机到最后的终混，尽量把整条链路握在自己手里。",
+    "about.fact.focusValue": "电影 · 舞台 · 流行 · Hip-Hop · 国风 · 电子",
+    "practice.title": "能力",
     "practice.tools": "常用工具",
     "practice.toolsValue": "Logic · Cubase · Pro Tools · Wwise · MIDI · Notation",
-    "recognition.label": "获奖与入围",
-    "recognition.title": "被看见的时刻。",
-    "recognition.projects": "项目",
-    "journey.label": "03 — 履历",
-    "journey.title": "从课堂，到片场。",
-    "journey.intro": "创作、行业、教育与社团四条线索。",
+    "recognition.title": "获奖与入围",
+    "journey.label": "03",
+    "journey.title": "履历",
+    "journey.intro": "项目、工作、教育与校园经历。",
     "journey.tabsLabel": "选择履历类别",
     "journey.cv": "下载简历 PDF",
-    "discography.label": "04 — 网易云发行",
+    "discography.label": "04",
     "discography.shelf": "网易云发行作品",
-    "discography.title": "在网易云，继续听。",
-    "discography.lead": "已发行专辑与单曲，完整目录在网易云音乐持续更新。",
+    "discography.title": "发行",
+    "discography.lead": "网易云音乐发行的专辑与单曲。",
     "discography.profile": "打开音乐人主页",
     "discography.open": "打开发行",
     "discography.scrollLeft": "向左滚动专辑",
@@ -566,34 +1373,45 @@ window.I18N = {
     "discography.coverAlt": "《{name}》封面",
     "discography.album": "专辑",
     "discography.single": "单曲",
-    "contact.label": "05 — 联系",
-    "contact.title1": "下一段画面，",
-    "contact.title2": "等它的声音。",
-    "contact.body": "电影、舞台、短片与音乐制作的合作，欢迎来聊。",
-    "contact.neteaseLabel": "网易云音乐 · 穆之 MlinzWine",
+    "contact.label": "05",
+    "contact.body": "电影、舞台、短片、流行与声音设计合作，欢迎邮件或微信联系。",
     "contact.netease": "前往网易云音乐",
     "contact.cv": "下载简历 PDF",
     "contact.email": "发邮件",
-    "contact.available": "更多作品持续更新",
-    "contact.emailLabel": "邮件",
+    "contact.available": "作品持续更新",
+    "contact.emailLabel": "邮箱",
     "footer.alias": "穆之 MlinzWine",
     "footer.roles": "作曲 / 配乐 / 声音设计",
-    "footer.updated": "持续更新中",
+    "footer.updated": "更新于 2026",
     "footer.backToTop": "回到顶部",
     "palette.open": "选择配色",
-    "palette.label": "色彩实验室",
-    "palette.title": "选择你的观看氛围。",
-    "palette.lead": "六套以青色、普鲁士蓝与紫色为基调的小众配色。选择会保存在这台设备上。",
+    "palette.label": "PALETTE",
+    "palette.title": "配色",
+    "palette.lead": "六套配色。选择保存在这台设备。",
     "palette.done": "完成",
-    "palette.current": "当前",
-    "palette.close": "关闭色彩实验室",
-    "language.switchLabel": "切换到英文",
+    "palette.close": "关闭配色",
+    "about.title": "关于",
+    "contact.title": "联系",
+    "contact.wechatLabel": "微信",
+    "contact.wechatCopyLabel": "复制微信号",
+    "contact.wechatCopied": "微信号已复制：{id}",
+    "archive.label": "VISUAL ARCHIVE",
+    "archive.open": "查看大图",
+    "archive.caption1.title": "The Composer's Silence",
+    "archive.caption1.meta": "视觉概念 · 2026",
+    "archive.caption2.title": "声影合辑",
+    "archive.caption2.meta": "海报与制作 · 2025",
+    "archive.caption3.title": "新声创作社",
+    "archive.caption3.meta": "社团视觉 · 2025",
+    "archive.alt1": "《The Composer's Silence》视觉概念海报：人物侧脸与交响乐团、电影胶片和北京电影学院影像叠合",
+    "archive.alt2": "声影合辑活动海报，深蓝色背景，包含招募信息与演出照片",
+    "archive.alt3": "新声创作社招新海报，浅青色乐器插画与音乐风格列表"
   },
-  en: {
+  "en": {
     "meta.title": "Wang Junwei — Composer / Screen Composer / Sound Designer",
-    "meta.description": "Portfolio of Wang Junwei (MlinzWine), composer and sound designer: screen scores, stage and chamber music, electronic, pop, rap and AIGC sound design. Filter by style and listen.",
+    "meta.description": "Portfolio of Wang Junwei (MlinzWine): film scores, orchestral and stage music, pop, Hip-Hop, Guofeng, electronic and AIGC sound design. 35 works to filter and listen to.",
     "meta.ogTitle": "Wang Junwei — Selected Works",
-    "meta.ogDescription": "Sound, made visible. Film, stage, pop, electronic and AIGC music in one listening room.",
+    "meta.ogDescription": "Composer / Screen Composer / Sound Designer. 35 works, 09 releases on NetEase Cloud Music.",
     "brand.name": "Wang Junwei",
     "brand.sub": "王俊崴 · WJ",
     "a11y.skip": "Skip to works",
@@ -615,33 +1433,26 @@ window.I18N = {
     "menu.journey": "Journey",
     "menu.releases": "Releases",
     "menu.contact": "Contact",
-    "loader.label": "SELECTED WORKS",
+    "loader.label": "WANG JUNWEI",
     "loader.year": "2026",
     "hero.eyebrow": "Composer · Screen Composer · Sound Designer",
-    "hero.title1": "Sound,",
-    "hero.title2": "made visible.",
-    "hero.motto": "以声入画。",
-    "hero.intro": "A 2026 graduate of Beijing Film Academy's Composition for Film & TV programme. I work across screen, stage, pop and electronic music — and bring sound design and AIGC audio into the room.",
-    "hero.cta.listen": "Enter the listening room",
+    "hero.title1": "Wang Junwei",
+    "hero.title2": "王俊崴",
+    "hero.intro": "BFA 2026, Composition for Film & TV. Composer, sound designer and music producer.",
+    "hero.cta.listen": "View works",
     "hero.cta.netease": "NetEase Music",
     "hero.feature.label": "Graduation film · original film score",
     "hero.feature.watch": "Watch the film",
     "hero.feature.year": "FEATURED SCORE · 2026",
-    "hero.scroll": "Scroll to listen",
+    "hero.scroll": "Scroll",
     "hero.stats.works": "works",
     "hero.stats.films": "films with picture",
     "hero.stats.releases": "releases on NetEase",
     "hero.location": "Beijing · China",
     "hero.school": "Beijing Film Academy · 2026",
-    "ticker.0": "FILM SCORE",
-    "ticker.1": "ORCHESTRAL",
-    "ticker.2": "THEATRE SOUND",
-    "ticker.3": "ELECTRONIC",
-    "ticker.4": "POP & RAP",
-    "ticker.5": "AIGC SOUND DESIGN",
-    "works.label": "01 — The Listening Room",
-    "works.title": "The Listening Room",
-    "works.lead": "From screen scores to pop, electronic and AIGC sound design. Choose a style first, then press play. Works with picture open in a cinema view.",
+    "works.label": "01",
+    "works.title": "Works",
+    "works.lead": "35 works. Filter by style; click a cover to listen or watch.",
     "works.filterLabel": "Filter by style",
     "works.searchLabel": "Search works",
     "works.search": "Search works, styles or keywords",
@@ -656,7 +1467,6 @@ window.I18N = {
     "works.emptyTitle": "Nothing found",
     "works.emptyText": "Try another style, or clear your search.",
     "works.emptyAction": "Show all works",
-    "works.formatLossless": "Lossless WAV",
     "player.label": "Audio player",
     "player.nowPlaying": "Now playing",
     "player.prev": "Previous track",
@@ -673,13 +1483,10 @@ window.I18N = {
     "player.audioError": "This audio could not be played. Please try again.",
     "video.nowShowing": "Now screening",
     "video.close": "Close film",
-    "video.watch": "Watch",
     "video.duration": "Duration",
-    "about.label": "02 — About",
-    "about.title1": "Scoring what lives",
-    "about.title2": "between frames.",
-    "about.lead": "A 2026 graduate of Beijing Film Academy's Composition & Composition Theory (Film & TV Scoring) programme, working independently from composition and arrangement through sound design to final mix.",
-    "about.body": "Scores and sound direction for dozens of graduation films, stage plays, AI shorts and commercial projects. Selected work has received Second Prize at the China Innovation Imaging Competition and awards at the Beijing International Film Festival.",
+    "about.label": "02",
+    "about.lead": "A 2026 graduate of Beijing Film Academy's Composition & Composition Theory (Film & TV Scoring) programme. Trained across the full workflow from composition and arrangement to sound design and final mix, with additional experience in art-department work, assistant directing and editing.",
+    "about.body": "Composer and sound director for dozens of graduation films, stage plays, AI shorts and commercial projects. Selected work has received Second Prize (Professional) at the China Innovation Imaging Competition and awards at the Beijing International Film Festival, among others.",
     "about.portraitAlt": "Portrait of Wang Junwei",
     "about.aliasLabel": "On NetEase Cloud Music",
     "about.aliasName": "MlinzWine",
@@ -691,24 +1498,20 @@ window.I18N = {
     "about.fact.alias": "Also known as",
     "about.fact.aliasValue": "MlinzWine",
     "about.fact.focus": "Focus",
-    "about.fact.focusValue": "Screen · Stage · Pop · Electronic",
-    "practice.label": "Practice & Craft",
-    "practice.title": "Composition, production and post — at the same desk.",
-    "practice.lead": "From the first motif to the final mix, I try to keep the whole chain within reach.",
+    "about.fact.focusValue": "Screen · Stage · Pop · Hip-Hop · Guofeng · Electronic",
+    "practice.title": "Capabilities",
     "practice.tools": "Toolkit",
     "practice.toolsValue": "Logic · Cubase · Pro Tools · Wwise · MIDI · Notation",
-    "recognition.label": "Recognition",
-    "recognition.title": "Moments of being seen.",
-    "recognition.projects": "Project",
-    "journey.label": "03 — Journey",
-    "journey.title": "From the classroom to the set.",
-    "journey.intro": "Four threads: creative credits, industry work, education and community.",
+    "recognition.title": "Recognition",
+    "journey.label": "03",
+    "journey.title": "Experience",
+    "journey.intro": "Projects, work, education and campus.",
     "journey.tabsLabel": "Choose a journey section",
     "journey.cv": "Download CV PDF",
-    "discography.label": "04 — Discography",
+    "discography.label": "04",
     "discography.shelf": "Releases on NetEase Cloud Music",
-    "discography.title": "Keep listening on NetEase.",
-    "discography.lead": "Albums and singles, with the full catalogue kept up to date on NetEase Cloud Music.",
+    "discography.title": "Releases",
+    "discography.lead": "Albums and singles released on NetEase Cloud Music.",
     "discography.profile": "Open artist profile",
     "discography.open": "Open release",
     "discography.scrollLeft": "Scroll releases left",
@@ -716,27 +1519,38 @@ window.I18N = {
     "discography.coverAlt": "Cover of {name}",
     "discography.album": "Album",
     "discography.single": "Single",
-    "contact.label": "05 — Contact",
-    "contact.title1": "The next frame",
-    "contact.title2": "is waiting for its sound.",
-    "contact.body": "For film, stage, shorts and music production, let's talk.",
-    "contact.neteaseLabel": "NetEase Music · MlinzWine",
+    "contact.label": "05",
+    "contact.body": "Film, stage, shorts, pop and sound design collaborations — email or WeChat.",
     "contact.netease": "Open NetEase Music",
     "contact.cv": "Download CV PDF",
     "contact.email": "Send an email",
-    "contact.available": "More work is on the way",
+    "contact.available": "Portfolio updated regularly",
     "contact.emailLabel": "Email",
     "footer.alias": "MlinzWine",
     "footer.roles": "Composition / Score / Sound Design",
-    "footer.updated": "A living portfolio",
+    "footer.updated": "Updated 2026",
     "footer.backToTop": "Back to top",
     "palette.open": "Choose a palette",
-    "palette.label": "Colour Atelier",
-    "palette.title": "Choose your atmosphere.",
-    "palette.lead": "Six understated palettes built around teal, Prussian blue and violet. Your choice is saved on this device.",
+    "palette.label": "PALETTE",
+    "palette.title": "Palette",
+    "palette.lead": "Six palettes, saved on this device.",
     "palette.done": "Done",
-    "palette.current": "Current",
-    "palette.close": "Close colour atelier",
-    "language.switchLabel": "Switch to Chinese",
-  },
+    "palette.close": "Close palette",
+    "about.title": "Profile",
+    "contact.title": "Contact",
+    "contact.wechatLabel": "WeChat",
+    "contact.wechatCopyLabel": "Copy WeChat ID",
+    "contact.wechatCopied": "WeChat ID copied: {id}",
+    "archive.label": "VISUAL ARCHIVE",
+    "archive.open": "Open full image",
+    "archive.caption1.title": "The Composer's Silence",
+    "archive.caption1.meta": "Visual study · 2026",
+    "archive.caption2.title": "Audio-visual Cypher",
+    "archive.caption2.meta": "Poster & production · 2025",
+    "archive.caption3.title": "New Voice Society",
+    "archive.caption3.meta": "Society identity · 2025",
+    "archive.alt1": "Visual concept poster The Composer's Silence: a profile portrait layered with an orchestra, film strips and Beijing Film Academy imagery",
+    "archive.alt2": "Audio-visual Cypher event poster on a deep blue background with recruitment copy and performance photographs",
+    "archive.alt3": "New Voice Society recruitment poster with pale teal instrument artwork and a list of music styles"
+  }
 };

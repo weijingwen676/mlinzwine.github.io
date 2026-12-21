@@ -18,7 +18,7 @@ window.WORKS = [
     "src": "assets/media/video/damingjie.mp4",
     "poster": "assets/img/posters/damingjie.webp",
     "posterPosition": "32% center",
-    "duration": 679.42,
+    "duration": 679.39,
     "format": "MP4"
   },
   {
@@ -41,7 +41,7 @@ window.WORKS = [
     "src": "assets/media/video/bailuyuan.mp4",
     "poster": "assets/img/posters/bailuyuan.webp",
     "posterPosition": "center",
-    "duration": 145.94,
+    "duration": 145.91,
     "format": "MP4"
   },
   {
@@ -63,7 +63,7 @@ window.WORKS = [
     "src": "assets/media/video/yaomaozhuan.mp4",
     "poster": "assets/img/posters/yaomaozhuan.webp",
     "posterPosition": "center",
-    "duration": 66.62,
+    "duration": 66.63,
     "format": "MP4"
   },
   {
@@ -2729,7 +2729,7 @@ window.WORKS = [
     ],
     "kind": "audio",
     "src": "assets/media/audio/bar-conversation.wav",
-    "duration": 86.0,
+    "duration": 86,
     "format": "WAV",
     "wave": [
       12,
@@ -3316,7 +3316,8 @@ window.WORKS = [
     "tags": [
       "aigc",
       "ambient",
-      "guzheng"
+      "guzheng",
+      "guofeng"
     ],
     "kind": "audio",
     "src": "assets/media/audio/atmospheric-guzheng.mp3",

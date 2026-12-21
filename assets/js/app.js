@@ -94,8 +94,36 @@
   }
 
   function setDialogOpen(dialog) {
-    if (!dialog) return;
-    html.classList.toggle("modal-open", Boolean(document.querySelector("dialog[open]")));
+    // Any open dialog already has its own top-layer focus trap; this class only
+    // locks background scrolling. It must be removed when the dialog closes.
+    html.classList.toggle("modal-open", Boolean(dialog));
+  }
+
+  function legacyCopy(text) {
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+      area.remove();
+      if (ok) resolve();
+      else reject(new Error("Copy failed"));
+    });
+  }
+
+  function copyText(text) {
+    const value = String(text || "");
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value).catch(() => legacyCopy(value));
+    }
+    return legacyCopy(value);
   }
 
   /* ------------------------------------------------------------------------
@@ -111,7 +139,7 @@
       "playerSeek", "playerWave", "playerWaveBase", "playerWavePlayed", "playerCurrent", "playerTotal",
       "playerQueue", "videoDialog", "videoClose", "videoPlayer", "videoTitle", "videoMeta", "videoDesc",
       "videoDuration", "toast", "heroFeatureBtn", "heroFeatureTitle", "heroFeatureSubtitle", "heroFeatureTime", "heroFilmCount",
-      "statWorks", "statFilms", "statReleases", "footerYear", "contactEmail",
+      "statWorks", "statFilms", "statReleases", "footerYear", "contactEmailChannel", "wechatChannel", "wechatValue",
     ].forEach((id) => { els[id] = document.getElementById(id); });
   }
 
@@ -149,14 +177,26 @@
   }
 
   function renderContactLinks() {
-    if (!els.contactEmail) return;
     const email = SITE.links && SITE.links.email;
-    if (email) {
-      els.contactEmail.href = `mailto:${String(email).trim()}`;
-      els.contactEmail.hidden = false;
-    } else {
-      els.contactEmail.hidden = true;
-      els.contactEmail.removeAttribute("href");
+    if (els.contactEmailChannel) {
+      const box = els.contactEmailChannel.closest(".contact-channel");
+      if (email) {
+        els.contactEmailChannel.href = `mailto:${String(email).trim()}`;
+        els.contactEmailChannel.textContent = String(email).trim();
+        if (box) box.hidden = false;
+      } else if (box) {
+        box.hidden = true;
+      }
+    }
+    const wechat = SITE.links && SITE.links.wechat;
+    if (els.wechatChannel && els.wechatValue) {
+      const box = els.wechatChannel.closest(".contact-channel");
+      if (wechat) {
+        els.wechatValue.textContent = String(wechat).trim();
+        if (box) box.hidden = false;
+      } else if (box) {
+        box.hidden = true;
+      }
     }
   }
 
@@ -260,19 +300,23 @@
     });
   }
 
+  function normalizeSearch(value) {
+    return String(value || "").toLowerCase().normalize("NFKC").replace(/[\s\-_·•/.,，。、]+/g, "");
+  }
+
   function searchTextFor(work) {
     const tags = (work.tags || []).map((tag) => {
       const entry = (SITE.tags || {})[tag];
       return entry ? `${entry.zh} ${entry.en}` : tag;
     });
-    return [
+    return normalizeSearch([
       work.id, work.title.zh, work.title.en, work.desc.zh, work.desc.en,
       work.format, work.kind, ...(work.aliases || []), ...tags,
-    ].join(" ").toLowerCase();
+    ].join(" "));
   }
 
   function filteredWorks() {
-    const query = state.query.trim().toLowerCase();
+    const query = normalizeSearch(state.query);
     return WORKS.filter((work) => {
       if (state.category !== "all" && work.category !== state.category) return false;
       if (!query) return true;
@@ -353,14 +397,6 @@
       <span class="work-cover__veil"></span>`;
   }
 
-  function glyphFor(work) {
-    if (work.category === "screen") return (work.tags || []).includes("film") ? "影" : "弦";
-    if (work.category === "stage") return "幕";
-    if (work.category === "electronic") return "电";
-    if (work.category === "pop") return "声";
-    return "境";
-  }
-
   function hashString(value) {
     let hash = 0;
     for (let i = 0; i < value.length; i += 1) {
@@ -391,10 +427,39 @@
     }).join("") + `</g>`;
   }
 
+  function radialWavePath(wave, count, cx, cy, inner, outer, phase) {
+    const values = resampleWave(wave, count);
+    const step = (Math.PI * 2) / count;
+    const parts = [];
+    for (let i = 0; i < count; i += 1) {
+      const angle = (phase || 0) - Math.PI / 2 + i * step;
+      const value = Math.max(0, Math.min(100, Number(values[i]) || 0));
+      const reach = inner + (value / 100) * (outer - inner);
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      parts.push(`M${(cx + cos * inner).toFixed(2)} ${(cy + sin * inner).toFixed(2)}L${(cx + cos * reach).toFixed(2)} ${(cy + sin * reach).toFixed(2)}`);
+    }
+    return parts.join("");
+  }
+
+  function artThumb(work) {
+    const seed = hashString(String(work && work.id || ""));
+    const phase = ((seed % 360) * Math.PI) / 180;
+    const pulse = radialWavePath(work && work.wave, 30, 50, 50, 16, 43, phase);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="43" class="art-line art-line--soft"/>
+      <circle cx="50" cy="50" r="15" class="art-core"/>
+      <path d="${pulse}" class="art-pulse art-pulse--thumb"/>
+    </svg>`;
+  }
+
   function artCover(work, index) {
-    const glyph = glyphFor(work);
     const seed = hashString(work.id);
-    const glyphMarkup = `<text x="${[118, 132, 228, 236, 118][seed % 5]}" y="${[372, 356, 372, 342, 354][(seed >> 3) % 5]}" class="art-glyph" font-size="${[272, 252, 280, 256, 296][(seed >> 5) % 5]}" text-anchor="middle" transform="rotate(${[-4, 3, -2, 4, -3][seed % 5]} 200 280)">${glyph}</text>`;
+    const phase = ((seed % 360) * Math.PI) / 180;
+    const count = 64 + (seed % 3) * 8;
+    const inner = 74 + (seed % 3) * 4;
+    const outer = 148 + (seed % 3) * 6;
+    const pulse = radialWavePath(work.wave, count, 200, 232, inner, outer, phase);
     const waveBars = artBars(work.wave, 44, 24, 472, 352, 46);
     let decoration = "";
 
@@ -453,9 +518,16 @@
       `;
     }
 
+    const rotation = [-8, 0, 6][seed % 3];
+    const dx = [-8, 0, 10][(seed >> 2) % 3];
+    const dy = [6, 0, -6][(seed >> 4) % 3];
+
     return `<svg class="work-cover__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      ${decoration}
-      ${glyphMarkup}
+      <g transform="translate(${dx} ${dy}) rotate(${rotation} 200 250)">${decoration}</g>
+      <circle cx="200" cy="232" r="66" class="art-core"/>
+      <circle cx="200" cy="232" r="58" class="art-line art-line--accent"/>
+      <path d="${pulse}" class="art-pulse"/>
+      <circle cx="200" cy="232" r="3.4" class="art-fill"/>
       ${waveBars}
       <path d="M24 484h352" class="art-line" opacity=".18"/>
     </svg>`;
@@ -491,14 +563,17 @@
 
   function renderRecognitions() {
     if (!els.recognitionList) return;
-    els.recognitionList.innerHTML = (SITE.recognitions || []).map((item) => `<article class="recognition-item">
+    els.recognitionList.innerHTML = (SITE.recognitions || []).map((item) => {
+      const project = loc(item.project);
+      return `<article class="recognition-item">
       <span class="recognition-item__year">${escapeHtml(item.year)}</span>
       <div>
         <span class="recognition-item__mark">${escapeHtml(loc(item.mark))}</span>
         <h3>${escapeHtml(loc(item.award))}</h3>
-        <p>${escapeHtml(loc(item.project))}</p>
+        ${project ? `<p>${escapeHtml(project)}</p>` : ""}
       </div>
-    </article>`).join("");
+    </article>`;
+    }).join("");
   }
 
   function renderJourney() {
@@ -707,7 +782,7 @@
     if (!work) return;
     const category = categoryById(work.category);
     if (els.playerTitle) els.playerTitle.textContent = loc(work.title);
-    if (els.playerThumb) els.playerThumb.textContent = glyphFor(work);
+    if (els.playerThumb) els.playerThumb.innerHTML = artThumb(work);
     if (els.playerTotal) els.playerTotal.textContent = formatDuration(work.duration);
     if (els.playerCurrent) els.playerCurrent.textContent = "0:00";
     if (els.playerSeek) {
@@ -751,7 +826,7 @@
     if (els.player) els.player.setAttribute("aria-label", t("player.label"));
     if (!work) return;
     if (els.playerTitle) els.playerTitle.textContent = loc(work.title);
-    if (els.playerThumb) els.playerThumb.textContent = glyphFor(work);
+    if (els.playerThumb) els.playerThumb.innerHTML = artThumb(work);
     if (els.playerTrack) els.playerTrack.setAttribute("aria-label", t("player.locate"));
     if (els.playerQueue) updateQueueLabel();
     syncPlayerPlayButton();
@@ -1035,6 +1110,17 @@
      Events
      ------------------------------------------------------------------------ */
   function bindEvents() {
+    if (els.wechatChannel) {
+      els.wechatChannel.addEventListener("click", () => {
+        const wechat = SITE.links && SITE.links.wechat;
+        if (!wechat) return;
+        const value = String(wechat).trim();
+        copyText(value)
+          .then(() => showToast(t("contact.wechatCopied", { id: value })))
+          .catch(() => showToast(`${t("contact.wechatLabel")} ${value}`));
+      });
+    }
+
     if (els.langSwitch) els.langSwitch.addEventListener("click", () => {
       setLanguage(state.lang === "zh" ? "en" : "zh");
     });

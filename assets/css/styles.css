@@ -1918,3 +1918,182 @@ dialog::backdrop { background: rgba(2, 5, 8, 0.7); -webkit-backdrop-filter: blur
   .album-card:hover .album-card__cover .icon { transform: none; background: var(--media-glass); border-color: var(--media-line); color: var(--media-ink); }
   .palette-toggle:hover .palette-toggle__dots { transform: none; }
 }
+
+
+/* ==========================================================================
+   2026 refinement: image-led archive, colour portrait, compact contact
+   ========================================================================== */
+
+/* Hero: the large wordmark is the name; the second line becomes a small
+   bilingual transliteration instead of a slogan. */
+.hero__title-line { white-space: nowrap; }
+.hero__title-line:nth-child(2) {
+  margin-top: clamp(0.75rem, 1.35vw, 1.2rem);
+  padding-left: 0;
+  color: var(--accent);
+  font-family: var(--font-label);
+  font-size: clamp(0.7rem, 0.95vw, 0.86rem);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+html[data-lang="en"] .hero__title-line:nth-child(2) {
+  padding-left: 0;
+  color: var(--accent);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: none;
+}
+
+/* About portrait: use the original colour photograph, without the old
+   monochrome conversion or colour-blend overlay. */
+.portrait img { filter: none; }
+.portrait::before, .portrait::after { display: none; }
+
+/* The practice and recognition sub-sections no longer need an extra kicker. */
+.practice__head { grid-template-columns: minmax(0, 1fr); }
+.practice__title { margin-top: 0; }
+.recognition__title { margin-top: 0; }
+
+.works { border-top: 1px solid var(--line); }
+
+/* Visual archive: a horizontal exhibition wall of local designed posters.
+   Each card preserves the image's own ratio via --ratio and a shared height. */
+.archive {
+  padding-block: clamp(3.4rem, 7vw, 6rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(900px 520px at 78% 20%, var(--glow), transparent 65%),
+    var(--bg-soft);
+}
+.archive__head { margin-bottom: clamp(1.4rem, 2.8vw, 2.4rem); }
+.archive__label { color: var(--accent); }
+.archive__wall {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2.1vw, 30px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.65rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.archive__wall::-webkit-scrollbar { height: 4px; }
+.archive__wall::-webkit-scrollbar-track { background: transparent; }
+.archive__wall::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+.archive-card {
+  --plate-h: clamp(360px, 44vw, 640px);
+  flex: 0 0 auto;
+  width: calc(var(--plate-h) * var(--ratio, 0.75));
+  margin: 0;
+  scroll-snap-align: start;
+}
+.archive-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--plate-h);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  box-shadow: 0 28px 80px -46px var(--shadow);
+  cursor: zoom-in;
+}
+.archive-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.4s;
+}
+.archive-card__media:hover img { transform: scale(1.02); }
+.archive-card__open {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--media-line);
+  border-radius: 50%;
+  background: var(--media-glass);
+  color: var(--media-ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.archive-card__caption { display: flex; flex-direction: column; gap: 0.3rem; padding-top: 0.8rem; }
+.archive-card__title { color: var(--ink); font-family: var(--font-display); font-size: clamp(1.05rem, 1.35vw, 1.28rem); font-weight: 500; line-height: 1.2; }
+.archive-card__meta { color: var(--muted); font-family: var(--font-label); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.6; text-transform: uppercase; }
+
+/* Direct contact channels (email + WeChat). */
+.contact__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+.contact-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.3s, background 0.3s;
+}
+.contact-channel:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.contact-channel__label { color: var(--accent); font-family: var(--font-label); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }
+.contact-channel__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.4vw, 1.24rem);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-channel__value:hover { color: var(--accent); }
+.contact-channel__copy { justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.contact-channel__copy .icon { flex: none; width: 15px; height: 15px; color: var(--muted); transition: color 0.3s; }
+.contact-channel__copy:hover .icon { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .about__portrait-wrap { max-width: 300px; }
+  .archive__wall { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .contact__channels { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+}
+
+/* Radial, data-driven geometry for the audio covers and the player thumb. */
+.art-core { fill: var(--art-accent-2); opacity: 0.16; }
+.art-pulse { fill: none; stroke: var(--art-accent); stroke-width: 1.1; stroke-linecap: round; opacity: 0.72; }
+.art-pulse--thumb { stroke-width: 2.4; opacity: 0.88; }
+.player__thumb svg { display: block; width: 100%; height: 100%; }
+
+/* Keep the cover number legible over the lower waveform. */
+.work-cover--art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(3, 7, 10, 0.5) 100%);
+}
+.work-cover__number { opacity: 0.92; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+
+.contact-channel__value { font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.01em; }
+
+a.contact-channel__value { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: 0.24em; }
+a.contact-channel__value:hover { text-decoration-color: var(--accent); }

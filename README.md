@@ -1,10 +1,16 @@
 # 王俊崴 Wang Junwei — 个人作品集
 
-> 以声入画。Sound, made visible.
+> 作曲 / 影视配乐 / 声音设计 · 2026
 
 <p>
   <img src="docs/preview-desktop.jpg" alt="桌面版预览：首页" width="68%">
   <img src="docs/preview-mobile.jpg" alt="手机版预览：首页" width="24%">
+</p>
+
+<p>
+  <img src="docs/preview-about.jpg" alt="关于区：原彩色照片与 Hip-Hop / 国风 创作重心" width="32%">
+  <img src="docs/preview-archive.jpg" alt="视觉档案：三张设计海报" width="32%">
+  <img src="docs/preview-covers.jpg" alt="音频作品：纯几何波形封面" width="32%">
 </p>
 
 一个以**作品**为先的作曲家个人网站：35 件作品按 5 种风格归类，可筛选、搜索、连续播放；电影作品以影院弹窗打开。纯静态 HTML / CSS / JavaScript，无框架、无构建步骤、无第三方运行时依赖。
@@ -13,6 +19,10 @@
 - 6 套以青色、普鲁士蓝、紫色为基调的配色，可实时切换并记住选择
 - 自制 SVG logo、内嵌波形播放器、进度拖动、上一首/下一首、音量、系统媒体键
 - 网易云音乐人主页直达（穆之 MlinzWine）
+- 视觉档案：The Composer's Silence、声影合辑、新声创作社 3 张设计图
+- 履历：项目、工作、教育、校园与证书；包含本班班长、校电视台剪辑部核心成员、录音师协会赛事获奖等
+- 联系方式：QQ 邮箱与微信号 MlinzWine（复制微信号）
+- 原始彩色肖像；纯几何音频封面（按每首作品的波形生成）
 - 所有字体自托管；所有作品与海报存放在项目内
 - 适合长期迭代：项目内容与 UI 分离，GitHub Actions 自动发布
 
@@ -38,11 +48,21 @@
 
 因此最终为 **35 张完全独立的作品卡片**。旧文件名写在对应条目的 `aliases` 字段里，搜索「伴奏」「王超越毕联」仍能找到它们。以后若有真正独立的伴奏或另一个版本，再补入即可。
 
-### 聆听室界面
+### 作品区界面
 
-![聆听室 / The Listening Room](docs/preview-works.jpg)
+![作品区](docs/preview-works.jpg)
 
-> 影像作品《大明劫》的源文件本身带有「样片」水印；网页版沿用该版本。等最终版出来，替换 `assets/media/video/damingjie.mp4` 与 `assets/img/posters/damingjie.webp` 即可。
+> 影像作品《大明劫》的 978 MB 源文件本身带有「样片」水印；网页版沿用该版本。等最终版出来，替换 `assets/media/video/damingjie.mp4` 与 `assets/img/posters/damingjie.webp` 即可。
+
+### 视频版本
+
+- **大明劫**：从硬盘上的 978 MB 1080p 源文件重新压制，1080p / 30 fps / H.264 / AAC，约 97 MiB；受 GitHub 单文件 100 MiB 上限限制，码率约 1 Mbps。源画面仍带「样片」水印。
+- **白鹿原**：从 4K（3836×2160）452 MB 源文件重新压制到 1080p / 5.1 Mbps / 30 fps，约 92 MiB。
+- **后天**：从 1080p 155 MB 源文件重新压制到 1080p / 5.8 Mbps / 30 fps，约 87 MiB。
+- **现代音乐实验**：从 1024×464 源文件重新压制，保留原生分辨率，约 8.7 MiB。
+- **妖猫传**：硬盘中未找到比 640×368 更大的版本；保留现有最高清版本。
+- 所有网页视频均为 H.264 + AAC + faststart，适配浏览器播放与 Range 拖动。
+- 如果以后想把《大明劫》进一步提升到接近源文件的码率，可改为两段式（例如每段约 95 MiB / 2 Mbps）或 HEVC 版本；当前单文件版本是为了同时满足单文件 100 MiB 与 GitHub Pages 约 1 GB 的站点上限。
 
 ---
 
@@ -71,7 +91,7 @@ node tools/serve.mjs 8766 --open
 ## 发布到 GitHub Pages
 
 1. 在 GitHub 新建一个空仓库，例如 `wang-junwei-portfolio`（不要勾选 README / .gitignore / License）。免费账户的 GitHub Pages 需要公开仓库；如果你只想私密保存，需要相应套餐或改用其他托管。
-2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，含首次提交）。连接你的远程仓库并 push：
+2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，已有提交）。连接你的远程仓库并 push：
 
 ```bash
 git config user.name "你的名字"
@@ -107,7 +127,7 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 
 如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
 
-> 网站文件约 623 MB，本地 `.git` 约 600 MB，合计约 1.2 GB；首次 push 会比较慢，也可能收到 GitHub 关于大仓库的提示。GitHub Pages 站点上限约 1 GB；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB，正好在限制内）。以后如果继续加入大量无损 WAV，建议把新作品另存为 320 kbps MP3 / FLAC 供网页播放，或把大文件放到 Releases 作为「无损下载」。
+> 网站文件约 818 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；把网页视频加入了新文件后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
 
 > 本机系统 `git` 目前可能报 `xcrun: error: invalid active developer path`，这是缺少 Xcode Command Line Tools 导致的。可先在终端运行 `xcode-select --install`，或安装 GitHub Desktop（File → Add Local Repository 选择本目录 → Publish repository）。本目录的 `.git` 已经准备好，不需要重新 `git init`。
 
@@ -141,6 +161,7 @@ wang-junwei-portfolio/
 │   │   ├── favicon.svg / apple-touch-icon.png
 │   │   ├── og-cover.jpg
 │   │   ├── portrait.jpg
+│   │   ├── gallery/         3 张视觉档案设计图（WebP）
 │   │   ├── posters/         5 张影像海报（WebP）
 │   │   └── albums/          9 张网易云发行封面（WebP）
 │   ├── fonts/               自托管 WOFF2 字体 + OFL 授权文件
@@ -148,7 +169,7 @@ wang-junwei-portfolio/
 │   │   ├── audio/           30 个音频文件（12 WAV + 18 MP3）
 │   │   └── video/           5 个 MP4（faststart）
 │   └── docs/Wang-Junwei-CV-zh.pdf
-├── docs/                    桌面 / 手机预览图
+├── docs/                    桌面 / 手机 / 关于 / 作品 / 音频封面 / 视觉档案预览图
 ├── tools/
 │   ├── serve.mjs            Range 本地服务器
 │   └── check-site.mjs       发布前完整性检查
@@ -165,11 +186,12 @@ wang-junwei-portfolio/
 | 想改什么 | 改哪里 |
 | --- | --- |
 | 增加 / 删除作品、改作品标题与文案 | `assets/js/works-data.js` |
-| 邮箱、网易云链接 | `assets/js/content.js` → `SITE.links` |
-| 联系邮箱按钮 | 在 `SITE.links.email` 填入邮箱后自动显示；留空则自动隐藏 |
+| 邮箱、微信号、网易云链接 | `assets/js/content.js` → `SITE.links` |
+| 联系区直连邮箱 / 微信 | `SITE.links.email` 与 `SITE.links.wechat`，填写后自动显示，微信可一键复制 |
 | 关于、能力、获奖、履历、专辑 | `assets/js/content.js` → `SITE` 与 `I18N` |
 | 简历 PDF | 替换 `assets/docs/Wang-Junwei-CV-zh.pdf` |
-| 个人照片 | 替换 `assets/img/portrait.jpg`（建议 4:5 竖版，当前是简历证件照裁切处理版） |
+| 个人照片 | 替换 `assets/img/portrait.jpg`（建议 4:5 竖版；当前是原彩色证件照，未做黑白/冷暖处理） |
+| 视觉档案图片 | 替换 `assets/img/gallery/*.webp`，并更新 `index.html` 里 archive 区的文件名与说明 |
 | 配色名称 / 说明 / 色块 | `assets/js/content.js` → `SITE.palettes` + `assets/css/styles.css` 顶部 `html[data-palette="..."]` 变量 |
 | 首页标题、导航等界面词 | `assets/js/content.js` → `I18N.zh` / `I18N.en` |
 | 社交分享图 | 替换 `assets/img/og-cover.jpg`（1200×630），并更新 meta 绝对地址 |
@@ -216,7 +238,7 @@ node tools/check-site.mjs
 
 ### 修改个人照片 / 简历
 
-直接替换同名文件即可。`portrait.jpg` 在页面上是 4:5 裁切，当前版本来自原始证件照的抠图与冷调处理。
+直接替换同名文件即可。`portrait.jpg` 在页面上是 4:5 裁切，当前版本已换回原彩色照片，不再做黑白或冷暖染色；有新照片可直接覆盖。
 
 ---
 
@@ -224,7 +246,7 @@ node tools/check-site.mjs
 
 - **视觉**：深海蓝 / 铜绿 / 暗紫 / 鸢尾 / 青瓷象牙 / 群青冷银六套主题，由 CSS 变量驱动；默认普鲁士蓝 + 香槟金。细颗粒、同心声波环、香槟金细线、中文宋体大标题与 Cormorant Garamond 英文衬线。
 - **Logo**：定制的 **WJ 连笔 + 声波圆环 + 菱形**；favicon、App 图标与 OG 分享图同源。
-- **字体**：Cormorant Garamond、Manrope、Noto Serif SC（思源宋体），均为 SIL OFL，授权文件在 `assets/fonts/`。中文字体为了加载速度只保留了当前页面用到的字（约 285 KB）；以后新增的字如果不在子集里会自动回退到系统宋体，不会出现乱码；需要完全统一时可让助手重新生成字库子集。
+- **字体**：Cormorant Garamond、Manrope、Noto Serif SC（思源宋体），均为 SIL OFL，授权文件在 `assets/fonts/`。中文字体为了加载速度只保留了当前页面用到的字（约 274 KB）；以后新增的字如果不在子集里会自动回退到系统宋体，不会出现乱码；需要完全统一时可让助手重新生成字库子集。
 - **播放器**：使用单个 `HTMLAudioElement`；切歌保留队列；`prefers-reduced-motion` 会关闭装饰动效；Media Session 在支持的浏览器里显示系统媒体控制。
 - **无障碍**：键盘可达、跳转链接、对话框原生焦点管理、可读的 `aria-label`；已用 axe-core 做过一轮审计并修复了对比度问题。
 - **筛选 / 搜索**：搜索同时匹配中英文标题、描述、标签与文件格式，但不会因为类别名把整组作品都匹配出来；类别由筛选按钮控制。
@@ -248,23 +270,24 @@ node tools/check-site.mjs
 - HTML 是否有重复 id
 - 是否有接近 GitHub 单文件限制的大文件
 - 是否有内容完全相同的重复作品文件
-- 社交媒体 / 联系邮箱等提醒
+- 社交媒体 / 联系信息相关提醒
 
 当前检查结果：
 
 - 35 件作品：30 音频 / 5 影像
-- 中英文各 148 条界面文案
+- 中英文各 144 条界面文案
 - 0 个错误
-- 2 个提醒：未填写联系邮箱；`bfa-cypher.wav` 约 99.9 MiB，接近 GitHub 100 MiB 限制
+- 2 个提醒：`bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均接近 GitHub 100 MiB 限制
 
 ---
 
 ## 还需要你补充的信息
 
-1. **联系邮箱**：当前简历与素材里没有提供。填到 `assets/js/content.js` 的 `SITE.links.email` 后，联系区会自动出现「发邮件」按钮。留空时只显示网易云音乐与简历下载。
-2. **GitHub 用户名 / 仓库地址**：本地项目已可部署；把仓库地址发来，就可以接上远程并推送。仓库名建议 `wang-junwei-portfolio`。
-3. **《大明劫》最终版**：当前源文件为带「样片」字样的版本。
-4. **更好的个人照片**：当前使用简历证件照；有新的肖像照可以直接换上。
+1. **GitHub 用户名 / 仓库地址**：本地项目已可部署；把仓库地址发来，就可以接上远程并推送。仓库名建议 `wang-junwei-portfolio`。
+2. **更好的个人照片**：当前已经换回原彩色照片；你正在找的新肖像照发来后可直接替换。
+3. **《大明劫》最终版**：当前源文件为带「样片」水印的版本。
+4. **详细版简历（可选）**：网站履历已依据最新简历补全；下载的 PDF 仍是原有 2 页设计版。如需同步，可发一份最新 PDF。
+5. **录音师协会奖项等级（可选）**：目前按“中国录音师协会 2025 声音设计与作品创新技能大赛 · 获奖”列出；拿到具体等级后可补上。
 
 ---
 
@@ -273,4 +296,5 @@ node tools/check-site.mjs
 - 全部音乐、影像、文字与简历内容：© 王俊崴 / Wang Junwei（穆之 MlinzWine）。未经许可请勿转载或商用。
 - 网易云发行封面：来自网易云音乐人「穆之MlinzWine」公开主页（用户本人发行作品）。
 - 字体：Cormorant Garamond（Christian Thalmann）、Manrope（Mikhail Sharanda）、Noto Serif SC（Google / Adobe），SIL Open Font License 1.1；授权文件在 `assets/fonts/`。
-- 头像、简历与作品文件来自用户提供的素材；部分影像经过网页转码，原始文件未被修改。
+- 头像、简历、作品与视觉档案图片来自用户提供的素材；部分影像经过网页转码，原始文件未被修改。
+- 视觉档案图片：The Composer's Silence（2026）、声影合辑（2025）、新声创作社（2025），来自用户电脑的图片文件夹。
