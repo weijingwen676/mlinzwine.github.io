@@ -139,7 +139,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, host, () => {
   const address = `http://${host === "0.0.0.0" ? "localhost" : host}:${port}/`;
-  console.log(`\n  WJ Portfolio · local preview\n  ${address}\n  Ctrl+C to stop\n`);
+  console.log(`\n  MlinzWine Portfolio · local preview\n  ${address}\n  Ctrl+C to stop\n`);
   if (open) {
     try {
       const command = process.platform === "darwin" ? "open" : process.platform === "win32" ? "cmd" : "xdg-open";

@@ -22,7 +22,7 @@
 - 视觉档案：The Composer's Silence、声影合辑、新声创作社 3 张设计图
 - 履历：项目、工作、教育、校园与证书；包含本班班长、校电视台剪辑部核心成员、录音师协会赛事获奖等
 - 联系方式：QQ 邮箱与微信号 MlinzWine（复制微信号）
-- 新肖像与 OFF-SCREEN 个人照片 7 张（来自桌面「个人照片」文件夹）；纯几何音频封面（按每首作品的波形生成）
+- 新肖像与 OFF-SCREEN 个人照片 20 张（来自桌面「个人照片」文件夹，方形缩略图 + 灯箱相册）；纯几何音频封面（按每首作品的波形生成）
 - 所有字体自托管；所有作品与海报存放在项目内
 - 适合长期迭代：项目内容与 UI 分离，GitHub Actions 自动发布
 
@@ -38,7 +38,7 @@
 | 风格分类 | 影视与管弦 10 / 舞台与室内乐 4 / 电子与实验 5 / 流行·说唱·摇滚 7 / 氛围与声音设计 9 |
 | 网易云已发行封面 | 9 |
 | 配色方案 | 6 |
-| OFF-SCREEN 个人照片 | 7（另加主肖像 1） |
+| OFF-SCREEN 个人照片 | 20（另有主肖像 1 张） |
 
 去重规则：同一作品同时存在 WAV 与 MP3 副本时，优先保留 **WAV**（例如 `aigc音乐/` 下的无损母带）。`aigc音乐_副本`、`转格式工程` 等重复目录没有重复入库。影像只选了一个可用于网页的版本。
 
@@ -55,11 +55,14 @@
 
 > 影像作品《大明劫》的 978 MB 源文件本身带有「样片」水印；网页版沿用该版本。等最终版出来，替换 `assets/media/video/damingjie.mp4` 与 `assets/img/posters/damingjie.webp` 即可。
 
-### OFF-SCREEN 个人照片
+### OFF-SCREEN 个人相册
 
-![OFF-SCREEN 个人照片](docs/preview-photos.jpg)
+<p>
+  <img src="docs/preview-photos.jpg" alt="OFF-SCREEN 20 张个人照片相册" width="64%">
+  <img src="docs/preview-photo-lightbox.jpg" alt="个人照片灯箱：国风" width="34%">
+</p>
 
-> 这一组从桌面「个人照片」文件夹中选了 7 张：镜头、花影、毕业日、石间、蓝调时刻、胶片、国风；主肖像另外使用同一批照片中的深蓝西装照。带明显「即梦AI / AI生成」水印、或包含其他人的合照版本没有放入网站。
+> 20 张全部来自桌面「个人照片」文件夹；带「即梦AI / AI生成」水印的《望远镜》《场记板》《夜影》三张已裁掉水印边缘。照片墙是 5 列方形缩略图（随屏幕缩到 4 / 3 / 2 列），点击打开灯箱，可用左右键、按钮或触摸滑动切换；主肖像仍使用同一张照片的 4:5 裁切。
 
 ### 视频版本
 
@@ -97,7 +100,7 @@ node tools/serve.mjs 8766 --open
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 新建一个空仓库，例如 `wang-junwei-portfolio`（不要勾选 README / .gitignore / License）。免费账户的 GitHub Pages 需要公开仓库；如果你只想私密保存，需要相应套餐或改用其他托管。
+1. 你的 GitHub 用户名已确认是 **weijingwen676**。在 GitHub 新建一个空仓库，例如 `weijingwen676.github.io`（免费短地址）或 `wang-junwei-portfolio`（以后接 `mlinzwine.com`）；不要勾选 README / .gitignore / License。免费账户的 GitHub Pages 需要公开仓库；如果只想私密保存，需要相应套餐或改用其他托管。
 2. 本目录交付时**已经初始化 Git 仓库**（`main` 分支，已有提交）。连接你的远程仓库并 push：
 
 ```bash
@@ -134,7 +137,7 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 
 如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
 
-> 网站文件约 819 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；网页视频换成高码率版本后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
+> 网站文件约 820 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；网页视频换成高码率版本后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
 
 > 本机系统 `git` 目前可能报 `xcrun: error: invalid active developer path`，这是缺少 Xcode Command Line Tools 导致的。可先在终端运行 `xcode-select --install`，或安装 GitHub Desktop（File → Add Local Repository 选择本目录 → Publish repository）。本目录的 `.git` 已经准备好，不需要重新 `git init`。
 
@@ -148,7 +151,18 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 <meta name="twitter:image" content="https://<你的用户名>.github.io/wang-junwei-portfolio/assets/img/og-cover.jpg">
 ```
 
-自定义域名：在 Pages 设置里填入域名并按提示配置 DNS；GitHub 会自动处理 HTTPS。自定义域名后把上面的 OG 地址同步替换即可。
+### 换成 mlinzwine.com 这样的短地址
+
+GitHub Pages 默认地址会形如 `https://<用户名>.github.io/wang-junwei-portfolio/`。想要简单直白的网址，有两步可选：
+
+1. **免费方案**：你的 GitHub 用户名是 `weijingwen676`。把 Pages 仓库命名为 `weijingwen676.github.io`，地址就是 `https://weijingwen676.github.io/`；如果仓库仍叫 `wang-junwei-portfolio`，则地址为 `https://weijingwen676.github.io/wang-junwei-portfolio/`。
+2. **自定义域名方案**：购买 `mlinzwine.com`（2026-12-21 通过 Verisign WHOIS 查询当前没有匹配记录，购买前请以注册商为准）。
+   - DNS：`A` 记录 `@` 指向 `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`；`CNAME` 记录 `www` 指向 `<你的GitHub用户名>.github.io`。
+   - 在仓库 **Settings → Pages → Custom domain** 填入 `mlinzwine.com` 并保存，DNS 检查通过后开启 **Enforce HTTPS**。
+   - 在项目根目录放一个内容为 `mlinzwine.com` 的 `CNAME` 文件（GitHub 通常会自动生成；使用 Actions 部署时建议保留在仓库里）。
+   - 域名接好后，再把 `og:image`、`twitter:image` 和 canonical 更新为 `https://mlinzwine.com/...`。
+
+域名注册与 DNS 解析需要你这边完成；购买后把域名发我，我可以继续把 CNAME、canonical 和分享卡片地址全部接好。
 
 ---
 
@@ -169,7 +183,7 @@ wang-junwei-portfolio/
 │   │   ├── og-cover.jpg
 │   │   ├── portrait.jpg
 │   │   ├── gallery/         3 张视觉档案设计图（WebP）
-│   │   ├── photos/          7 张 OFF-SCREEN 个人照片（WebP）
+│   │   ├── photos/          20 张 OFF-SCREEN 个人照片（WebP）
 │   │   ├── posters/         5 张影像海报（WebP）
 │   │   └── albums/          9 张网易云发行封面（WebP）
 │   ├── fonts/               自托管 WOFF2 字体 + OFL 授权文件
@@ -177,7 +191,7 @@ wang-junwei-portfolio/
 │   │   ├── audio/           30 个音频文件（12 WAV + 18 MP3）
 │   │   └── video/           5 个 MP4（faststart）
 │   └── docs/Wang-Junwei-CV-zh.pdf
-├── docs/                    桌面 / 手机 / 关于 / 作品 / 音频封面 / 视觉档案 / OFF-SCREEN 预览图
+├── docs/                    桌面 / 手机 / 关于 / 作品 / 音频封面 / 视觉档案 / 相册 / 灯箱预览图
 ├── tools/
 │   ├── serve.mjs            Range 本地服务器
 │   └── check-site.mjs       发布前完整性检查
@@ -199,7 +213,7 @@ wang-junwei-portfolio/
 | 关于、能力、获奖、履历、专辑 | `assets/js/content.js` → `SITE` 与 `I18N` |
 | 简历 PDF | 替换 `assets/docs/Wang-Junwei-CV-zh.pdf` |
 | 个人照片 | 替换 `assets/img/portrait.jpg`（建议 4:5 竖版；当前为选定的深蓝西装肖像） |
-| OFF-SCREEN 个人照片 | 替换 `assets/img/photos/*.webp`，并更新 `index.html` 中 photos 区的图片、alt 与说明 |
+| OFF-SCREEN 个人照片 | 替换 `assets/img/photos/*.webp`，并更新 `index.html` 中 photos 区的图片、alt 与说明；灯箱会自动按 DOM 顺序取图 |
 | 视觉档案图片 | 替换 `assets/img/gallery/*.webp`，并更新 `index.html` 里 archive 区的文件名与说明 |
 | 配色名称 / 说明 / 色块 | `assets/js/content.js` → `SITE.palettes` + `assets/css/styles.css` 顶部 `html[data-palette="..."]` 变量 |
 | 首页标题、导航等界面词 | `assets/js/content.js` → `I18N.zh` / `I18N.en` |
@@ -247,15 +261,15 @@ node tools/check-site.mjs
 
 ### 修改个人照片 / 简历
 
-直接替换同名文件即可。`portrait.jpg` 在页面上是 4:5 裁切，当前版本为你选定的深蓝西装肖像；OFF-SCREEN 的 7 张照片在 `assets/img/photos/`，有新照片可直接替换或续加。
+直接替换同名文件即可。`portrait.jpg` 在页面上是 4:5 裁切，当前版本为你选定的深蓝西装肖像；OFF-SCREEN 的 20 张照片在 `assets/img/photos/`，有新照片可直接替换或续加。
 
 ---
 
 ## 设计与技术说明
 
 - **视觉**：深海蓝 / 铜绿 / 暗紫 / 鸢尾 / 青瓷象牙 / 群青冷银六套主题，由 CSS 变量驱动；默认普鲁士蓝 + 香槟金。细颗粒、同心声波环、香槟金细线、中文宋体大标题与 Cormorant Garamond 英文衬线。
-- **Logo**：定制的 **WJ 连笔 + 声波圆环 + 菱形**；favicon、App 图标与 OG 分享图同源。
-- **字体**：Cormorant Garamond、Manrope、Noto Serif SC（思源宋体），均为 SIL OFL，授权文件在 `assets/fonts/`。中文字体为了加载速度只保留了当前页面用到的字（约 282 KB）；以后新增的字如果不在子集里会自动回退到系统宋体，不会出现乱码；需要完全统一时可让助手重新生成字库子集。
+- **Logo**：以网名 **MlinzWine** 设计的 **Mw 连笔 + 酒滴水滴 + 同心声波圆环**；页眉、favicon、App 图标与 OG 分享图同源，页眉小字与联系区圆环同时使用完整网名。
+- **字体**：Cormorant Garamond、Manrope、Noto Serif SC（思源宋体），均为 SIL OFL，授权文件在 `assets/fonts/`。中文字体为了加载速度只保留了当前页面用到的字（约 289 KB）；以后新增的字如果不在子集里会自动回退到系统宋体，不会出现乱码；需要完全统一时可让助手重新生成字库子集。
 - **播放器**：使用单个 `HTMLAudioElement`；切歌保留队列；`prefers-reduced-motion` 会关闭装饰动效；Media Session 在支持的浏览器里显示系统媒体控制。
 - **无障碍**：键盘可达、跳转链接、对话框原生焦点管理、可读的 `aria-label`；已用 axe-core 做过一轮审计并修复了对比度问题。
 - **筛选 / 搜索**：搜索同时匹配中英文标题、描述、标签与文件格式，但不会因为类别名把整组作品都匹配出来；类别由筛选按钮控制。
@@ -284,7 +298,7 @@ node tools/check-site.mjs
 当前检查结果：
 
 - 35 件作品：30 音频 / 5 影像
-- 中英文各 159 条界面文案
+- 中英文各 188 条界面文案
 - 0 个错误
 - 2 个提醒：`bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均接近 GitHub 100 MiB 限制
 
@@ -292,11 +306,10 @@ node tools/check-site.mjs
 
 ## 还需要你补充的信息
 
-1. **GitHub 用户名 / 仓库地址**：本地项目已可部署；把仓库地址发来，就可以接上远程并推送。仓库名建议 `wang-junwei-portfolio`。
+1. **GitHub 仓库与推送授权**：已确认你的 GitHub 用户名是 `weijingwen676`，主页目前还没有仓库。需要新建一个空仓库（免费短地址可用 `weijingwen676.github.io`；想用 `mlinzwine.com` 则先购买域名），并完成一次推送授权：安装 GitHub Desktop 登录，或生成一个只对该仓库有 Contents 写权限、短期有效的 fine-grained token。
 2. **《大明劫》最终版**：当前源文件为带「样片」水印的版本。
 3. **详细版简历（可选）**：网站履历已依据最新简历补全；下载的 PDF 仍是原有 2 页设计版。如需同步，可发一份最新 PDF。
 4. **录音师协会奖项等级（可选）**：目前按“中国录音师协会 2025 声音设计与作品创新技能大赛 · 获奖”列出；拿到具体等级后可补上。
-5. **更多个人照片（可选）**：这轮用了主肖像 1 张 + OFF-SCREEN 7 张；其余照片未放进网站，想加哪几张可以直接指定。
 
 ---
 
@@ -307,4 +320,4 @@ node tools/check-site.mjs
 - 字体：Cormorant Garamond（Christian Thalmann）、Manrope（Mikhail Sharanda）、Noto Serif SC（Google / Adobe），SIL Open Font License 1.1；授权文件在 `assets/fonts/`。
 - 头像、简历、作品与视觉档案图片来自用户提供的素材；部分影像经过网页转码，原始文件未被修改。
 - 视觉档案图片：The Composer's Silence（2026）、声影合辑（2025）、新声创作社（2025），来自用户电脑的图片文件夹。
-- 个人照片：来自用户桌面「个人照片」文件夹；主肖像 1 张 + OFF-SCREEN 7 张。带明显 AI 生成水印或包含其他人的照片未放入网站。
+- 个人照片：来自用户桌面「个人照片」文件夹；20 张全部放入 OFF-SCREEN，其中三张的 AI 生成水印已裁掉，主肖像使用同一批的深蓝西装照。

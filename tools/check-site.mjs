@@ -131,7 +131,7 @@ for (const work of works) {
 const categoryCounts = {};
 for (const work of works) categoryCounts[work.category] = (categoryCounts[work.category] || 0) + 1;
 
-console.log("WJ Portfolio · integrity check");
+console.log("MlinzWine Portfolio · integrity check");
 console.log(`works: ${works.length} (${audio.length} audio / ${video.length} video)`);
 console.log(`audio formats: WAV ${wav.length} · MP3 ${audio.filter((work) => work.format === "MP3").length} · other ${audio.filter((work) => !["WAV", "MP3"].includes(work.format)).length}`);
 console.log(`categories: ${JSON.stringify(categoryCounts)}`);

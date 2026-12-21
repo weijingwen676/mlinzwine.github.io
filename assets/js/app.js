@@ -32,6 +32,7 @@
   const els = {};
   let rafId = null;
   let toastTimer = null;
+  let photoIndex = 0;
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -138,7 +139,8 @@
       "playerTitle", "playerPrev", "playerPlay", "playerNext", "playerMute", "playerVolume", "playerClose",
       "playerSeek", "playerWave", "playerWaveBase", "playerWavePlayed", "playerCurrent", "playerTotal",
       "playerQueue", "videoDialog", "videoClose", "videoPlayer", "videoTitle", "videoMeta", "videoDesc",
-      "videoDuration", "toast", "heroFeatureBtn", "heroFeatureTitle", "heroFeatureSubtitle", "heroFeatureTime", "heroFilmCount",
+      "videoDuration", "photoDialog", "photoClose", "photoPrev", "photoNext", "photoDialogImage", "photoDialogTitle", "photoDialogCount",
+      "toast", "heroFeatureBtn", "heroFeatureTitle", "heroFeatureSubtitle", "heroFeatureTime", "heroFilmCount",
       "statWorks", "statFilms", "statReleases", "footerYear", "contactEmailChannel", "wechatChannel", "wechatValue",
     ].forEach((id) => { els[id] = document.getElementById(id); });
   }
@@ -234,6 +236,7 @@
       els.langSwitch.setAttribute("aria-label", t("lang.switchLabel"));
     }
     renderMeta();
+    if (els.photoDialog && els.photoDialog.open) setPhoto(photoIndex);
   }
 
   function renderMeta() {
@@ -1286,7 +1289,48 @@
     });
 
     if (els.videoClose) els.videoClose.addEventListener("click", () => closeDialog(els.videoDialog));
-    [els.videoDialog, els.paletteDialog, els.mobileMenu].forEach((dialog) => {
+
+    const cards = photoCards();
+    $$(".photo-card__media").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const card = link.closest(".photo-card");
+        const index = cards.indexOf(card);
+        if (index >= 0) openPhoto(index);
+      });
+    });
+    if (els.photoClose) els.photoClose.addEventListener("click", () => closeDialog(els.photoDialog));
+    if (els.photoPrev) els.photoPrev.addEventListener("click", () => stepPhoto(-1));
+    if (els.photoNext) els.photoNext.addEventListener("click", () => stepPhoto(1));
+    if (els.photoDialog) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      els.photoDialog.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }, { passive: true });
+      els.photoDialog.addEventListener("touchend", (event) => {
+        if (!event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) stepPhoto(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (!els.photoDialog || !els.photoDialog.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepPhoto(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepPhoto(1);
+      }
+    });
+
+    [els.videoDialog, els.paletteDialog, els.mobileMenu, els.photoDialog].forEach((dialog) => {
       if (!dialog) return;
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog) closeDialog(dialog);
@@ -1359,6 +1403,47 @@
     els.videoPlayer.removeAttribute("aria-label");
     els.videoPlayer.load();
     setDialogOpen(null);
+  }
+
+  /* ------------------------------------------------------------------------
+     Photo album lightbox
+     ------------------------------------------------------------------------ */
+  function photoCards() {
+    return $$(".photo-card");
+  }
+
+  function setPhoto(index) {
+    const cards = photoCards();
+    if (!cards.length) return;
+    photoIndex = (index + cards.length) % cards.length;
+    const card = cards[photoIndex];
+    const link = card.querySelector(".photo-card__media");
+    const image = card.querySelector("img");
+    const title = card.querySelector(".photo-card__title");
+    if (els.photoDialogImage && link) {
+      els.photoDialogImage.src = link.getAttribute("href") || (image && image.getAttribute("src")) || "";
+      els.photoDialogImage.alt = image ? image.getAttribute("alt") : "";
+    }
+    if (els.photoDialogTitle && title) {
+      els.photoDialogTitle.textContent = title.textContent.trim();
+    }
+    if (els.photoDialogCount) {
+      els.photoDialogCount.textContent = `${pad(photoIndex + 1)} / ${pad(cards.length)}`;
+    }
+  }
+
+  function openPhoto(index) {
+    if (!els.photoDialog) return;
+    setPhoto(index);
+    if (!els.photoDialog.open) {
+      els.photoDialog.showModal();
+      setDialogOpen(els.photoDialog);
+    }
+  }
+
+  function stepPhoto(direction) {
+    if (!els.photoDialog || !els.photoDialog.open) return;
+    setPhoto(photoIndex + direction);
   }
 
   /* ------------------------------------------------------------------------
