@@ -31,6 +31,7 @@
         var palettes = ["prussian", "verdigris", "aubergine", "iris", "celadon", "ultramarine"];
         var saved = localStorage.getItem("wj-palette");
         if (saved && palettes.indexOf(saved) !== -1) d.dataset.palette = saved;
+        d.style.colorScheme = d.dataset.palette === "celadon" ? "light" : "dark";
         var lang = localStorage.getItem("wj-lang");
         if (lang !== "zh" && lang !== "en") {
           lang = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";

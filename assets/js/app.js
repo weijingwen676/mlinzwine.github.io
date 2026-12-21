@@ -622,6 +622,7 @@
     if (!palette) return;
     state.palette = id;
     html.dataset.palette = id;
+    html.style.colorScheme = id === "celadon" ? "light" : "dark";
     try { localStorage.setItem("wj-palette", id); } catch (error) {}
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.setAttribute("content", palette.swatches[0]);
@@ -637,6 +638,7 @@
     if (palette) {
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.setAttribute("content", palette.swatches[0]);
+      html.style.colorScheme = state.palette === "celadon" ? "light" : "dark";
     }
   }
 
