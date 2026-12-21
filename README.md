@@ -58,7 +58,7 @@
 
 - **大明劫**：从硬盘上的 978 MB 1080p 源文件重新压制，1080p / 30 fps / H.264 / AAC，约 97 MiB；受 GitHub 单文件 100 MiB 上限限制，码率约 1 Mbps。源画面仍带「样片」水印。
 - **白鹿原**：从 4K（3836×2160）452 MB 源文件重新压制到 1080p / 5.1 Mbps / 30 fps，约 92 MiB。
-- **后天**：从 1080p 155 MB 源文件重新压制到 1080p / 5.8 Mbps / 30 fps，约 87 MiB。
+- **后天**：从 1080p 155 MB 源文件重新压制到 1080p / 5.8 Mbps / 30 fps，约 87 MiB；源文件自带旧站点水印，网页版沿用。
 - **现代音乐实验**：从 1024×464 源文件重新压制，保留原生分辨率，约 8.7 MiB。
 - **妖猫传**：硬盘中未找到比 640×368 更大的版本；保留现有最高清版本。
 - 所有网页视频均为 H.264 + AAC + faststart，适配浏览器播放与 Range 拖动。
@@ -127,7 +127,7 @@ https://<你的用户名>.github.io/wang-junwei-portfolio/
 
 如果仓库名是 `<你的用户名>.github.io`，则地址直接是 `https://<你的用户名>.github.io/`。
 
-> 网站文件约 818 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；把网页视频加入了新文件后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
+> 网站文件约 818 MB（GitHub Pages 站点上限约 1 GB）；单个文件必须小于 100 MiB（当前最大的 `bfa-cypher.wav` 约 99.9 MiB、`damingjie.mp4` 约 97.2 MiB，均在限制内）。首次 push 会比较慢；网页视频换成高码率版本后，如果继续大量扩展，建议把新作品另存为 320 kbps MP3 / 更高压缩视频，或把大文件放到 Releases 作为下载。
 
 > 本机系统 `git` 目前可能报 `xcrun: error: invalid active developer path`，这是缺少 Xcode Command Line Tools 导致的。可先在终端运行 `xcode-select --install`，或安装 GitHub Desktop（File → Add Local Repository 选择本目录 → Publish repository）。本目录的 `.git` 已经准备好，不需要重新 `git init`。
 
