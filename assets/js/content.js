@@ -401,10 +401,10 @@ window.SITE = {
       }
     },
     {
-      "year": "2025",
+      "year": "2026",
       "award": {
-        "zh": "中国录音师协会 · 2025 声音设计与作品创新技能大赛",
-        "en": "China Recording Engineers Association · 2025 Sound Design and Works Innovation Skills Competition"
+        "zh": "中国录音师协会 · 2026 声音设计与作品创新技能大赛",
+        "en": "China Recording Engineers Association · 2026 Sound Design and Works Innovation Skills Competition"
       },
       "project": {
         "zh": "",
@@ -1037,12 +1037,12 @@ window.SITE = {
           },
           "points": {
             "zh": [
-              "中国录音师协会 2025 声音设计与作品创新技能大赛 获奖。",
+              "中国录音师协会 2026 声音设计与作品创新技能大赛 获奖。",
               "中国音乐学院架子鼓九级证书；中央音乐学院、中国音乐学院考级。",
               "大学英语四级（CET-4）；普通话一级乙等；驾驶证 C2。"
             ],
             "en": [
-              "Award winner, 2025 Sound Design and Works Innovation Skills Competition, China Recording Engineers Association.",
+              "Award winner, 2026 Sound Design and Works Innovation Skills Competition, China Recording Engineers Association.",
               "Grade 9 drum kit certificate, China Conservatory of Music; graded examinations with the Central Conservatory of Music and the China Conservatory of Music.",
               "CET-4 English; Putonghua (Mandarin) Level 1-B; driver's licence C2."
             ]
