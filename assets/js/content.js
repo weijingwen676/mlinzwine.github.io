@@ -1405,7 +1405,22 @@ window.I18N = {
     "archive.caption3.meta": "社团视觉 · 2025",
     "archive.alt1": "《The Composer's Silence》视觉概念海报：人物侧脸与交响乐团、电影胶片和北京电影学院影像叠合",
     "archive.alt2": "声影合辑活动海报，深蓝色背景，包含招募信息与演出照片",
-    "archive.alt3": "新声创作社招新海报，浅青色乐器插画与音乐风格列表"
+    "archive.alt3": "新声创作社招新海报，浅青色乐器插画与音乐风格列表",
+    "photos.label": "OFF-SCREEN",
+    "photos.caption1.title": "镜头",
+    "photos.alt1": "王俊崴举着相机遮住一只眼睛的彩色肖像",
+    "photos.caption2.title": "花影",
+    "photos.alt2": "王俊崴在粉色花瓣旁的侧脸",
+    "photos.caption3.title": "毕业日",
+    "photos.alt3": "王俊崴穿毕业袍站在北京电影学院电影主题展板前",
+    "photos.caption4.title": "石间",
+    "photos.alt4": "王俊崴从两块刻有纹样的石质构件间探出头",
+    "photos.caption5.title": "蓝调时刻",
+    "photos.alt5": "蓝调时刻，王俊崴站在海边石栏旁",
+    "photos.caption6.title": "胶片",
+    "photos.alt6": "王俊崴坐在草地上，画面带胶片颗粒",
+    "photos.caption7.title": "国风",
+    "photos.alt7": "王俊崴的蓝白色国风服装造型"
   },
   "en": {
     "meta.title": "Wang Junwei — Composer / Screen Composer / Sound Designer",
@@ -1551,6 +1566,21 @@ window.I18N = {
     "archive.caption3.meta": "Society identity · 2025",
     "archive.alt1": "Visual concept poster The Composer's Silence: a profile portrait layered with an orchestra, film strips and Beijing Film Academy imagery",
     "archive.alt2": "Audio-visual Cypher event poster on a deep blue background with recruitment copy and performance photographs",
-    "archive.alt3": "New Voice Society recruitment poster with pale teal instrument artwork and a list of music styles"
+    "archive.alt3": "New Voice Society recruitment poster with pale teal instrument artwork and a list of music styles",
+    "photos.label": "OFF-SCREEN",
+    "photos.caption1.title": "Through the Lens",
+    "photos.alt1": "Colour portrait of Wang Junwei holding a camera over one eye",
+    "photos.caption2.title": "Petals",
+    "photos.alt2": "Side profile of Wang Junwei beside pink paper petals",
+    "photos.caption3.title": "Graduation Day",
+    "photos.alt3": "Wang Junwei in a graduation gown in front of a Beijing Film Academy film-themed display",
+    "photos.caption4.title": "Between Stones",
+    "photos.alt4": "Wang Junwei peeking between two carved stone panels",
+    "photos.caption5.title": "Blue Hour",
+    "photos.alt5": "Wang Junwei standing by a stone seawall at blue hour",
+    "photos.caption6.title": "Film Still",
+    "photos.alt6": "Wang Junwei sitting in a meadow in a grainy film photograph",
+    "photos.caption7.title": "Guofeng",
+    "photos.alt7": "Wang Junwei in a blue and white Guofeng costume"
   }
 };
